@@ -1,0 +1,39 @@
+<div class="card">
+  <%= render 'shared/vom_script' if vom_mode? %>
+  <div class="hero" style="background-color: #0066CC;">
+    <h2 class="hero-title">Capture details</h2>
+  </div>
+
+  <div class="details-capture">
+    <h2 class="details-title">Offer made — capturing details</h2>
+    <p class="details-subtitle">
+      You have been made a <strong>Digital Offer</strong> for
+      <strong><%= session[:form_data]&.[](:course_name) || 'this course' %></strong>.
+    </p>
+
+    <div class="details-lookup-box">
+      <label class="details-label">Do you have your 10-digit UCAS Personal ID?</label>
+
+      <%= form_with url: clearing_ucas_lookup_path, method: :post, local: true, class: "details-lookup-form" do |f| %>
+        <div class="details-input-group">
+          <%= f.text_field :ucas_id,
+              value: session[:form_data]&.[](:ucas_id),
+              placeholder: "e.g. 1234567890",
+              maxlength: 10,
+              inputmode: "numeric",
+              class: "details-input" %>
+
+          <%= f.submit "Search", class: "details-search-btn", disabled: true %>
+        </div>
+      <% end %>
+
+      <p class="details-hint">
+        This is the reference number on your UCAS correspondence.
+      </p>
+    </div>
+
+    <%= link_to "I don't have it — enter details manually",
+        clearing_offer_complete_path(skip_lookup: true),
+        class: "details-skip-btn" %>
+  </div>
+</div>

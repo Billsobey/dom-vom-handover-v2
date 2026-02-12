@@ -1,0 +1,38 @@
+<div class="card">
+  <%= render 'shared/vom_script' if vom_mode? %>
+  <div class="hero">
+    <h2 class="hero-title">Start a course in 2026</h2>
+  </div>
+  
+  <div class="content">
+    <h1 class="question">Choose your course of interest</h1>
+    
+    <%= form_with url: clearing_course_select_path, method: :post, local: true do |f| %>
+      <%= f.select :course_code, 
+          options_for_select([
+            ['Select a course...', ''],
+            ['BA (Hons) History', 'V100'],
+            ['BSc (Hons) Psychology', 'C800'],
+            ['BSc (Hons) Psychology with Foundation', 'C801'],
+            ['BSc (Hons) Adult Nursing', 'B741'],
+            ['MPharm (Hons) Pharmacy', 'M102'],
+            ['BMBS Medicine', 'A100'],
+            ['BDS Dental Surgery', 'A206']
+          ], params[:course_code].presence || session[:form_data]&.[](:course_code)),
+          {},
+          class: 'dropdown',
+          required: true %>
+      
+      <%= f.hidden_field :level, value: params[:level] %>
+      
+      <% selected_course_code = (params[:course_code].presence || session[:form_data]&.[](:course_code)).to_s.upcase %>
+
+      <div class="nav">
+        <%= link_to 'Back', clearing_level_select_path, class: 'nav-btn' %>
+        <%= f.submit 'Next',
+            class: 'primary-btn',
+            data: { course_next: true } %>
+      </div>
+    <% end %>
+  </div>
+</div>

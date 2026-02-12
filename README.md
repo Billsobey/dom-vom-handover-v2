@@ -4,14 +4,19 @@ This repository is the handover package for Tom to start production implementati
 
 ## Start Here
 
-1. Read `docs/decision-log.md` for implementation choices, risks, and fallback.
-2. Read `docs/integration-options.md` for Option A/B/Fallback and ownership.
-3. Review requirements in `docs/requirements/README.md`.
-4. Review flows in `docs/diagrams/`.
-5. Inspect prototype code snapshots:
+1. Review full-form implementation context in `docs/decision-context/`.
+2. Review requirements and test coverage in `docs/requirements/`.
+3. Review meeting summaries in `docs/meeting-context/`.
+4. Review logic and gap analysis in `docs/research/`.
+5. Review source reference imports in `docs/reference-imports/`.
+6. Review flow diagrams in `docs/diagrams/`.
+7. Inspect prototype code snapshots:
 - Ruby: `prototype/ruby/`
 - TypeScript: `prototype/typescript/`
-6. Execute immediate technical spike in `docs/next-spike.md`.
+8. Review the authored handover notes:
+- `docs/decision-log.md`
+- `docs/integration-options.md`
+- `docs/next-spike.md`
 
 ## Repository Scope
 

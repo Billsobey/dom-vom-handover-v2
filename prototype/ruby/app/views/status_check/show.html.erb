@@ -1,0 +1,26 @@
+<div class="card">
+  <%= render 'shared/vom_script' if vom_mode? %>
+  <div class="hero" style="background-color: #0066CC;">
+    <h2 class="hero-title"><%= @title %></h2>
+  </div>
+  
+  <div class="content">
+    <h1 class="question"><%= @message %></h1>
+    
+    <div class="status-box">
+      <p><strong>Status:</strong> <%= @current_status.presence || 'Unknown' %></p>
+      <p><strong>Course:</strong> <%= @course_name.presence || 'Unknown' %></p>
+      <p><strong>Course code:</strong> <%= @prior_interest.presence || 'Unknown' %></p>
+      <% if @current_status == 'R_ALERT' && @alert_reason.present? %>
+        <p><strong>Alert:</strong> <%= @alert_reason %></p>
+      <% end %>
+    </div>
+    
+    <p class="subtext"><%= @subtext %></p>
+    
+    <div class="nav">
+      <%= link_to 'Back', clearing_triage_main_path, class: 'nav-btn' %>
+      <%= link_to @action_label, 'https://www.ucas.com/dashboard', target: '_blank', rel: 'noopener noreferrer', class: 'primary-btn' %>
+    </div>
+  </div>
+</div>

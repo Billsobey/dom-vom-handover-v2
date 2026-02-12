@@ -1,0 +1,19 @@
+<div class="card">
+  <%= render 'shared/vom_script' if vom_mode? %>
+  <div class="hero">
+    <h2 class="hero-title">Withdraw or Release</h2>
+  </div>
+  
+  <div class="content">
+    <h1 class="question">Manage your withdrawal via UCAS Hub.</h1>
+    
+    <p class="subtext">
+      You do not need to speak to us to withdraw. Please log into your UCAS Hub and select "I no longer wish to go to university" or "Decline my place".
+    </p>
+    
+    <div class="nav">
+      <%= link_to 'Back', clearing_triage_main_path, class: 'nav-btn' %>
+      <%= link_to 'Go to UCAS Hub', 'https://www.ucas.com/dashboard', target: '_blank', class: 'primary-btn' %>
+    </div>
+  </div>
+</div>

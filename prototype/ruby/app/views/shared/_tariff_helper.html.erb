@@ -1,0 +1,78 @@
+<div class="tariff-helper" data-tariff-helper>
+  <button type="button" class="tariff-trigger-btn" data-tariff-helper-trigger>
+    <span class="material-icons" style="font-size: 18px;">calculate</span>
+    Open Tariff Cheat Sheet
+  </button>
+
+  <div class="tariff-container" data-tariff-helper-panel hidden>
+    <div class="tariff-header">
+      <h3 class="tariff-title">
+        <span class="material-icons">school</span>
+        Quick Tariff Calculator
+      </h3>
+      <button type="button" class="tariff-close-btn" data-tariff-helper-close>
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <div class="tariff-calculator">
+      <div class="tariff-controls">
+        <select class="tariff-select" data-tariff-helper-type>
+          <option value="A-Level">A-Level</option>
+          <option value="BTEC Ext. Diploma">BTEC Ext. Diploma</option>
+        </select>
+
+        <select class="tariff-select" data-tariff-helper-grade>
+          <option value="">Select Grade...</option>
+        </select>
+
+        <button type="button" class="tariff-add-btn" data-tariff-helper-add disabled>Add</button>
+      </div>
+
+      <div class="tariff-results" data-tariff-helper-results hidden>
+        <ul class="tariff-item-list" data-tariff-helper-list></ul>
+        <div class="tariff-total-row">
+          <span>Total Points</span>
+          <span data-tariff-helper-total>0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tariff-reference">
+      <div class="tariff-ref-column">
+        <h4>A-Levels</h4>
+        <table class="tariff-table">
+          <tbody>
+            <tr><td>A*</td><td><b>56</b></td></tr>
+            <tr><td>A</td><td><b>48</b></td></tr>
+            <tr><td>B</td><td><b>40</b></td></tr>
+            <tr><td>C</td><td><b>32</b></td></tr>
+            <tr><td>D</td><td><b>24</b></td></tr>
+            <tr><td>E</td><td><b>16</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tariff-ref-column">
+        <h4>BTEC Ext. Diploma</h4>
+        <div class="tariff-scroll-area">
+          <table class="tariff-table">
+            <tbody>
+              <tr><td>D*D*D*</td><td><b>168</b></td></tr>
+              <tr><td>D*D*D</td><td><b>160</b></td></tr>
+              <tr><td>D*DD</td><td><b>152</b></td></tr>
+              <tr><td>DDD</td><td><b>144</b></td></tr>
+              <tr><td>DDM</td><td><b>128</b></td></tr>
+              <tr><td>DMM</td><td><b>112</b></td></tr>
+              <tr><td>MMM</td><td><b>96</b></td></tr>
+              <tr><td>MMP</td><td><b>80</b></td></tr>
+              <tr><td>MPP</td><td><b>64</b></td></tr>
+              <tr><td>PPP</td><td><b>48</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,46 @@
+<div class="card">
+  <%= render 'shared/vom_script' if vom_mode? %>
+  <div class="hero">
+    <h2 class="hero-title">How can we help?</h2>
+  </div>
+  
+  <div class="content">
+    <h1 class="question">Select an option below</h1>
+    
+    <div class="tile-container">
+      <%= button_to 'Apply for a course (Clearing)', 
+          clearing_triage_main_path(action_choice: 'apply'),
+          class: 'tile',
+          method: :post %>
+      
+      <%= button_to 'Check my Application', 
+          clearing_triage_main_path(action_choice: 'status'),
+          class: 'tile',
+          method: :post %>
+      
+      <%= button_to 'Accommodation', 
+          clearing_triage_main_path(action_choice: 'accommodation'),
+          class: 'tile',
+          method: :post %>
+      
+      <%= button_to 'Change my Course', 
+          clearing_triage_main_path(action_choice: 'change_course'),
+          class: 'tile',
+          method: :post %>
+      
+      <%= button_to 'Defer my place', 
+          clearing_triage_main_path(action_choice: 'defer'),
+          class: 'tile',
+          method: :post %>
+      
+      <%= button_to 'Withdraw my Application', 
+          clearing_triage_main_path(action_choice: 'withdraw'),
+          class: 'tile',
+          method: :post %>
+    </div>
+    
+    <div class="nav">
+      <%= link_to 'Back', clearing_start_path, class: 'nav-btn' %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="card">
+  <%= render 'shared/vom_script' if vom_mode? %>
+  <div class="hero">
+    <h2 class="hero-title">Start a course in 2026</h2>
+  </div>
+  
+  <div class="content">
+    <h1 class="question">Enter your tariff points</h1>
+    <p class="helper">Enter your known or expected UCAS tariff points. (e.g., 104, 120)</p>
+    
+    <%= form_with url: clearing_grade_input_path, method: :post, local: true do |f| %>
+      <%= f.number_field :grades, 
+          class: 'input-big',
+          placeholder: '104',
+          value: params[:grades].presence || session[:form_data]&.[](:tariff_points),
+          min: 0 %>
+      
+      <%= f.hidden_field :course_code, value: params[:course_code].presence || session[:form_data]&.[](:course_code) %>
+      
+      <div style="margin-top: 16px; text-align: center;">
+        <%= link_to "Don't know your points? Calculate them on UCAS.com", 
+            'https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points',
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            class: 'link' %>
+      </div>
+      
+      <div class="nav">
+        <%= link_to 'Back', clearing_course_select_path, class: 'nav-btn' %>
+        <%= f.submit 'Check Eligibility', class: 'primary-btn' %>
+      </div>
+    <% end %>
+  </div>
+</div>

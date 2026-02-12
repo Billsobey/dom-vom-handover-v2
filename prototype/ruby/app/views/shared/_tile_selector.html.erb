@@ -1,0 +1,23 @@
+<%# 
+  Tile Selector Component
+  Renders a list of options as large touch-friendly tiles
+  
+  Usage:
+    <%= render 'shared/tile_selector', 
+        options: [
+          { label: 'Option 1', value: 'opt1' },
+          { label: 'Option 2', value: 'opt2' }
+        ],
+        selected: @current_value,
+        form_param: 'selection'
+    %>
+%>
+
+<div class="tile-container">
+  <% options.each do |option| %>
+    <%= button_to option[:label], 
+        { action: action, params.permit!.merge(form_param => option[:value]) },
+        class: "tile #{selected == option[:value] ? 'selected' : ''}",
+        method: :post %>
+  <% end %>
+</div>

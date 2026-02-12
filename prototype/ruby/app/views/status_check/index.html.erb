@@ -1,0 +1,22 @@
+<div class="card">
+  <%= render 'shared/vom_script' if vom_mode? %>
+  <div class="hero">
+    <h2 class="hero-title">Check your status</h2>
+  </div>
+  
+  <div class="content">
+    <h1 class="question">Enter your Student or UCAS Number</h1>
+    
+    <%= form_with url: status_check_lookup_path, method: :post, local: true do |f| %>
+      <%= f.text_field :student_id, 
+          class: 'input-big',
+          placeholder: 'e.g. 2026001',
+          value: params[:student_id] %>
+      
+      <div class="nav">
+        <%= link_to 'Back', clearing_triage_main_path, class: 'nav-btn' %>
+        <%= f.submit 'Find my Application', class: 'primary-btn' %>
+      </div>
+    <% end %>
+  </div>
+</div>

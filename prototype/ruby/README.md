@@ -1,15 +1,15 @@
 # Ruby Prototype Snapshot
 
-This folder contains a curated Rails-oriented snapshot from `uop-dom-2026` used as handover reference.
+This folder contains a Rails-oriented snapshot from `uop-dom-2026` used as handover reference.
 
 ## Included areas
 
-- Clearing controller and routes
-- Eligibility/decision and Salesforce service references
-- VOM script helper and shared view partial
-- Core models used in flow context
+- Full `app/` directory from the prototype implementation
+- `config/routes.rb`
+- `db/schema.rb`
+- `db/seeds.rb`
 
 ## Notes
 
-- This is not a complete runnable Rails application.
-- Treat as reference code for implementation logic and flow parity.
+- This is a snapshot for implementation handover and discussion.
+- Treat as reference for flow parity, data model shape, and service boundaries.

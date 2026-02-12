@@ -1,0 +1,96 @@
+<div class="card">
+  <%= render 'shared/vom_script' if vom_mode? %>
+  <div class="hero" style="background-color: #0066CC;">
+    <h2 class="hero-title"><%= @capture_mode == 'complete' ? 'Confirmation sent' : 'Capture details' %></h2>
+  </div>
+
+  <div class="details-capture">
+    <% if @capture_mode == 'confirm' %>
+      <h2 class="details-title">Record found</h2>
+      <p class="details-subtitle">
+        We found your details on our system. Please confirm they are correct:
+      </p>
+
+      <%= form_with url: clearing_offer_complete_path, method: :post, local: true, class: "details-form" do |f| %>
+        <%= f.hidden_field :ucas_id, value: @ucas_id %>
+
+        <div class="details-field">
+          <label class="details-label">Full name</label>
+          <%= f.text_field :full_name, value: @full_name, class: "details-input", required: true %>
+        </div>
+
+        <div class="details-field">
+          <label class="details-label">Date of birth</label>
+          <%= f.date_field :date_of_birth, value: @date_of_birth, class: "details-input", required: true %>
+        </div>
+
+        <div class="details-field">
+          <label class="details-label">Email address</label>
+          <%= f.email_field :email, value: @email, class: "details-input", required: true %>
+        </div>
+
+        <div class="details-field">
+          <label class="details-label">Mobile number</label>
+          <%= f.telephone_field :phone, value: @phone, class: "details-input", required: true %>
+        </div>
+
+        <%= f.submit "Confirm and send email", class: "details-submit-btn" %>
+      <% end %>
+    <% elsif @capture_mode == 'new' %>
+      <h2 class="details-title">Enter your details</h2>
+      <p class="details-subtitle">
+        We'll use these to create your Clearing Enquiry and send confirmation.
+      </p>
+
+      <%= form_with url: clearing_offer_complete_path, method: :post, local: true, class: "details-form" do |f| %>
+        <%= f.hidden_field :ucas_id, value: @ucas_id %>
+
+        <div class="details-field">
+          <label class="details-label">Full name (as on UCAS application)</label>
+          <%= f.text_field :full_name, value: @full_name, class: "details-input", required: true %>
+        </div>
+
+        <div class="details-field">
+          <label class="details-label">Date of birth</label>
+          <%= f.date_field :date_of_birth, value: @date_of_birth, class: "details-input", required: true %>
+        </div>
+
+        <div class="details-field">
+          <label class="details-label">Email address</label>
+          <%= f.email_field :email, value: @email, class: "details-input", required: true %>
+        </div>
+
+        <div class="details-field">
+          <label class="details-label">Mobile number</label>
+          <%= f.telephone_field :phone, value: @phone, class: "details-input", required: true %>
+        </div>
+
+        <%= f.submit "Submit and send confirmation", class: "details-submit-btn" %>
+      <% end %>
+    <% elsif @capture_mode == 'complete' %>
+      <div class="details-success-icon">✓</div>
+      <h2 class="details-title">Confirmation sent</h2>
+
+      <div class="details-confirm-box">
+        <p><strong>Enquiry reference:</strong> <%= @enquiry_id %></p>
+        <p><strong>Confirmation sent to:</strong> <%= @email %></p>
+      </div>
+
+      <div class="details-next-steps">
+        <h3>Next steps</h3>
+        <p>
+          To secure your place, apply through your <strong>UCAS Hub</strong> as soon as possible.
+        </p>
+        <ul>
+          <li><strong>Institution code:</strong> P60</li>
+          <li><strong>Course code:</strong> <%= @course_code %></li>
+        </ul>
+        <p class="details-warning">
+          Courses can fill up quickly during Clearing — please don't delay!
+        </p>
+      </div>
+
+      <%= link_to "Go to UCAS Hub", "https://www.ucas.com/dashboard", target: "_blank", rel: "noopener noreferrer", class: "details-submit-btn" %>
+    <% end %>
+  </div>
+</div>

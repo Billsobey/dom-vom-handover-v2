@@ -1,0 +1,19 @@
+<div class="card">
+  <%= render 'shared/vom_script' if vom_mode? %>
+  <div class="hero">
+    <h2 class="hero-title">Course Not Available Online</h2>
+  </div>
+  
+  <div class="content">
+    <h1 class="question">Please contact Admissions.</h1>
+    
+    <p class="subtext">
+      Applications for this course cannot be processed online.
+    </p>
+    
+    <div class="nav">
+      <%= link_to 'Back', clearing_course_select_path, class: 'nav-btn' %>
+      <%= link_to 'Call Admissions', 'tel:+441752585858', class: 'primary-btn' %>
+    </div>
+  </div>
+</div>
