@@ -4,7 +4,7 @@
 - Date: 2026-02-11
 - Time: 13:00 - 14:00
 - Organiser: Bill Sobey
-- Source meeting: Demos: Course Sailor and Digital Offer Making
+- Source meeting: Demo: Digital Offer Making
 - Focus of this note: DOM/VOM-only situation awareness for Tom (non-DOM/VOM discussion omitted)
 
 ## Context
