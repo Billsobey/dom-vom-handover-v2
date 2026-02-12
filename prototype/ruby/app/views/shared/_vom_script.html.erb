@@ -1,0 +1,19 @@
+<% script = current_vom_script %>
+<% if script.present? %>
+  <div class="vom-script-container">
+    <div class="vom-script-label">
+      <span class="material-icons">record_voice_over</span>
+      Call Handler Script
+    </div>
+
+    <div class="vom-script-content">
+      <%= script %>
+
+      <% if controller_name == "clearing" && action_name == "grade_input" %>
+        <div class="vom-script-extra">
+          <%= render "shared/tariff_helper" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,179 @@
+/**
+ * DetailsCapture.module.css
+ * Styles for the post-offer data capture flow
+ */
+
+.container {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: #555;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.lookupBox {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    text-align: left;
+}
+
+.inputGroup {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.searchBtn {
+    padding: 0.75rem 1.5rem;
+    background: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.searchBtn:hover:not(:disabled) {
+    background: #0052a3;
+}
+
+.searchBtn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.hint {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 0.5rem;
+    text-align: left;
+}
+
+.skipBtn {
+    background: transparent;
+    border: 1px solid #0066cc;
+    color: #0066cc;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.skipBtn:hover {
+    background: #f0f7ff;
+}
+
+.form {
+    text-align: left;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 1rem;
+    background: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background 0.2s;
+}
+
+.submitBtn:hover {
+    background: #0052a3;
+}
+
+.successIcon {
+    width: 60px;
+    height: 60px;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1rem;
+}
+
+.confirmBox {
+    background: #e8f4e8;
+    border-left: 4px solid #28a745;
+    padding: 1rem;
+    margin: 1rem 0;
+    text-align: left;
+    border-radius: 0 6px 6px 0;
+}
+
+.confirmBox p {
+    margin: 0.25rem 0;
+}
+
+.nextSteps {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    margin: 1rem 0;
+    text-align: left;
+    border-radius: 0 6px 6px 0;
+}
+
+.nextSteps h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+}
+
+.nextSteps ul {
+    margin: 0.5rem 0;
+    padding-left: 1.25rem;
+}
+
+.nextSteps li {
+    margin: 0.25rem 0;
+}
+
+.warning {
+    font-weight: 600;
+    color: #856404;
+}

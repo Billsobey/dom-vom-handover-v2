@@ -1,0 +1,85 @@
+.header {
+    background-color: var(--uop-white);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.brandBar {
+    background-color: var(--uop-white);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: center; /* Centered brand */
+}
+
+.logoText {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--uop-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.controlsBar {
+    background-color: #f8fafc; /* Slight off-white/grey for sub-header */
+    padding: 0.75rem 2rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--uop-dark-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.viewBtn {
+    border: none;
+    background: transparent;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.viewBtn.activeDOM {
+    background-color: var(--uop-white);
+    color: var(--uop-blue);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.viewBtn.activeVOM {
+    background-color: #f97316; /* Orange-500 */
+    color: white;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.viewBtn:not(.activeDOM):not(.activeVOM) {
+    color: #64748b;
+}
+
+.viewBtn:hover:not(.activeDOM):not(.activeVOM) {
+    background-color: rgba(0,0,0,0.05);
+}

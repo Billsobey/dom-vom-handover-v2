@@ -1,0 +1,42 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+:root {
+  /* University of Plymouth Brand Colors */
+  --uop-blue: #131648;
+  /* Dark Blue - Primary Brand */
+  --uop-primary-blue: #0066CC;
+  /* Accessible Web Blue */
+  --uop-pink: #E6007E;
+  /* Accent Pink */
+  --uop-white: #FFFFFF;
+  --uop-light-grey: #F5F5F5;
+  --uop-dark-grey: #333333;
+  --uop-border-radius: 30px;
+  --uop-font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--uop-font-family);
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 20px;
+  color: var(--uop-dark-grey);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+button,
+input {
+  font-family: var(--uop-font-family);
+}
+
+.app-container {
+  width: 100%;
+  max-width: 600px;
+}

@@ -1,0 +1,51 @@
+.panel {
+    background-color: #fff;
+    border-left: 6px solid #3b82f6; /* Blue-500 */
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: #1d4ed8; /* Blue-700 */
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.content {
+    color: #1f2937; /* Grey-800 */
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* React Markdown Styles */
+.content h3 {
+    font-size: 1.1em;
+    font-weight: 700;
+    margin-bottom: 0.5em;
+    color: #111827;
+}
+
+.content blockquote {
+    border-left: 4px solid #e5e7eb;
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: #4b5563;
+}
+
+/* Custom Alert Styles mapped from Markdown */
+.content blockquote p:first-child {
+    margin-top: 0;
+}
+
+/* Hack to target the [!IMPORTANT] blocks if rendered as raw text or blockquotes */
+/* Note: Since we don't have the GitHub alerts plugin installed, they might render as text. 
+   We'll style generic blockquotes reasonably well. */

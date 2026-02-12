@@ -1,0 +1,134 @@
+.card {
+    background-color: var(--uop-white);
+    border: 2px solid var(--uop-blue);
+    border-radius: var(--uop-border-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hero {
+    background-color: var(--uop-blue);
+    padding: 30px;
+    text-align: center;
+}
+
+.heroTitle {
+    color: var(--uop-white);
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.question {
+    color: #000000;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.helper {
+    font-size: 16px;
+    color: var(--uop-dark-grey);
+    margin: 0;
+}
+
+.inputBig {
+    width: 100%;
+    padding: 15px;
+    font-size: 24px;
+    font-weight: 700;
+    font-family: var(--uop-font-family);
+    border: 1px solid #000000;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.dropdown {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-family: var(--uop-font-family);
+    border: 1px solid #000000;
+    border-radius: 8px;
+    background-color: var(--uop-white);
+}
+
+.statusBox {
+    background-color: var(--uop-light-grey);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid var(--uop-primary-blue);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #EEE;
+}
+
+.navBtn {
+    background: none;
+    border: 2px solid var(--uop-blue);
+    color: var(--uop-blue);
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.navBtn:hover {
+    background-color: var(--uop-light-grey);
+}
+
+.navBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #ccc;
+    color: #ccc;
+}
+
+.primaryBtn {
+    background-color: var(--uop-primary-blue);
+    color: var(--uop-white);
+    border: 2px solid var(--uop-primary-blue);
+    padding: 10px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.primaryBtn:hover {
+    background-color: #004c99;
+    border-color: #004c99;
+}
+
+.primaryBtn:disabled {
+    background-color: #ccc;
+    border-color: #ccc;
+    cursor: not-allowed;
+}
+
+.subtext {
+    font-size: 16px;
+    line-height: 1.5;
+}
