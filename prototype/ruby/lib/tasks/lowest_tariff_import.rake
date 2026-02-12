@@ -23,6 +23,18 @@ namespace :lowest_tariff do
     course_name.match?(/foundation\s*year/i) || course_name.match?(/with\s*(integrated\s+)?foundation/i)
   end
 
+  def normalise_script_type(raw_script)
+    value = raw_script.to_s.strip.upcase
+    return "REFER" if value.blank?
+    return "GREEN" if value.start_with?("GREEN")
+    return "BLUE" if value.start_with?("BLUE")
+    return "RED" if value.start_with?("RED")
+    return "REFER" if value.include?("REFER") || value.include?("ADMISSIONS")
+
+    # Default-safe fallback to enum-supported value.
+    "REFER"
+  end
+
   def normalise(raw)
     info = raw.fetch("courseInfo")
     name = info["COURSE NAME"].to_s
@@ -35,7 +47,7 @@ namespace :lowest_tariff do
     ].map { |v| v.to_s.strip }
      .reject { |v| v.blank? || v.upcase == "NA" }
 
-    script_type = info["Which script?"].to_s.strip.upcase
+    script_type = normalise_script_type(info["Which script?"])
     route_type =
       case script_type
       when "GREEN" then "VERBAL_OFFER"
@@ -99,4 +111,3 @@ namespace :lowest_tariff do
     puts "Created: #{imported} | Updated: #{updated} | Skipped/Unchanged/Invalid: #{skipped}"
   end
 end
-

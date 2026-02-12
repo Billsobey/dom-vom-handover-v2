@@ -7,7 +7,7 @@ This repository is the handover package for Tom to start production implementati
 1. Review full-form implementation context in `docs/decision-context/`.
 2. Review requirements and test coverage in `docs/requirements/`.
 3. Review meeting summaries in `docs/meeting-context/`.
-4. Review logic and gap analysis in `docs/research/`.
+4. Review data model and API specs in `docs/decision-context/`.
 5. Review source reference imports in `docs/reference-imports/`.
 6. Review flow diagrams in `docs/diagrams/`.
 7. Inspect prototype code snapshots:
@@ -17,6 +17,8 @@ This repository is the handover package for Tom to start production implementati
 - `docs/decision-log.md`
 - `docs/integration-options.md`
 - `docs/next-spike.md`
+9. Use the implementation runbook:
+- `docs/TOM_QUICKSTART.md`
 
 ## Repository Scope
 
