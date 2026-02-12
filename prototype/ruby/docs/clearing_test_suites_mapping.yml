@@ -1,0 +1,246 @@
+source:
+  path: ../Projects/Digital Offer Making/docs/Clearing_Test_Suites.md
+  note: "Single source of truth. Do not copy into this Rails app yet."
+
+items:
+  CH-UT-01:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/views/status_check/index.html.erb
+      - app/views/status_check/show.html.erb
+  CH-UT-02:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/clearing/start.html.erb
+      - app/views/clearing/level_select.html.erb
+  CH-UT-03:
+    status: partial
+    evidence:
+      - app/views/clearing/withdrawal_info.html.erb
+      - app/views/clearing/deferral_info.html.erb
+      - app/helpers/vom_script_helper.rb
+    gaps:
+      - "No explicit UCAS self-release screen in DOM; messaging exists in VOM scripts for some status outcomes."
+  CH-UT-04:
+    status: covered
+    evidence:
+      - app/views/clearing/change_course_info.html.erb
+  CH-UT-05:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/clearing/level_select.html.erb
+      - app/views/clearing/pg_exit.html.erb
+  CH-UT-06:
+    status: partial
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/clearing/medicine_exit.html.erb
+    gaps:
+      - "Only Medicine/Dental/Pharmacy are explicitly excluded in course select. Other specialist exclusions not modelled."
+  CH-UT-07:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/clearing/pharmacy_exit.html.erb
+  CH-UT-08:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/clearing/international_exit.html.erb
+  CH-UT-09:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+  CH-UT-10:
+    status: partial
+    evidence:
+      - app/helpers/vom_script_helper.rb
+    gaps:
+      - "No dedicated DOM screen; guidance appears in scripts for relevant status-check outcomes."
+  CH-UT-11:
+    status: missing
+    gaps:
+      - "No dedicated capture/handling for DBS/Fit2Teach/Occupational Health/references beyond generic messaging."
+  CH-UT-12:
+    status: missing
+    evidence:
+      - app/views/clearing/accommodation_info.html.erb
+    gaps:
+      - "Accommodation callback request is not captured/persisted."
+  CH-UT-13:
+    status: covered
+    evidence:
+      - app/views/clearing/accommodation_info.html.erb
+  CH-UT-14:
+    status: covered
+    evidence:
+      - app/views/clearing/deferral_info.html.erb
+
+  CH-OUT-01:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-02:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-03:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-04:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-05:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-06:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-07:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-08:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-09:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-10:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/helpers/vom_script_helper.rb
+
+  CH-OUT-11:
+    status: covered
+    evidence:
+      - app/services/salesforce_service.rb
+      - app/services/offer_calculator_service.rb
+      - app/views/shared/_offer_card.html.erb
+  CH-OUT-12:
+    status: covered
+    evidence:
+      - app/services/offer_calculator_service.rb
+      - app/views/shared/_offer_card.html.erb
+  CH-OUT-13:
+    status: covered
+    evidence:
+      - app/services/offer_calculator_service.rb
+      - app/views/shared/_offer_card.html.erb
+  CH-OUT-14:
+    status: partial
+    evidence:
+      - app/views/shared/_offer_card.html.erb
+    gaps:
+      - "Course-closed path exists; 'not interested' path is not explicitly modelled."
+  CH-OUT-15:
+    status: covered
+    evidence:
+      - app/services/offer_calculator_service.rb
+      - app/views/shared/_offer_card.html.erb
+  CH-OUT-16:
+    status: missing
+    gaps:
+      - "Offer conditions are not modelled/captured; only generic compliance messaging exists."
+  CH-OUT-17:
+    status: covered
+    evidence:
+      - app/views/shared/_offer_card.html.erb
+  CH-OUT-18:
+    status: missing
+    evidence:
+      - app/services/salesforce_service.rb
+    gaps:
+      - "academic_call_required is stored on Course but not surfaced as an outcome/UI path."
+  CH-OUT-19:
+    status: missing
+    evidence:
+      - app/views/clearing/accommodation_info.html.erb
+    gaps:
+      - "No callback capture / persistence."
+  CH-OUT-20:
+    status: partial
+    evidence:
+      - app/services/salesforce_service.rb
+      - app/controllers/clearing_controller.rb
+    gaps:
+      - "Creates a ClearingEnquiry row, but does not model full operational Salesforce write-path semantics."
+  CH-OUT-21:
+    status: partial
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/views/status_check/show.html.erb
+      - app/helpers/vom_script_helper.rb
+    gaps:
+      - "Alert reason is now visible in DOM for R_ALERT; other alert-driven branches not modelled."
+  CH-OUT-22:
+    status: covered
+    evidence:
+      - app/views/shared/_offer_card.html.erb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-23:
+    status: covered
+    evidence:
+      - app/views/shared/_offer_card.html.erb
+  CH-OUT-24:
+    status: partial
+    evidence:
+      - app/services/salesforce_service.rb
+      - app/services/offer_calculator_service.rb
+    gaps:
+      - "Cross-sell works from Course rows; import from Lowest_Tariff_Link.json is available via rake lowest_tariff:import but not enforced."
+  CH-OUT-25:
+    status: partial
+    evidence:
+      - app/services/salesforce_service.rb
+      - app/views/shared/_offer_card.html.erb
+    gaps:
+      - "Closed-course state is visible; open courses do not display an explicit 'open' label."
+  CH-OUT-26:
+    status: covered
+    evidence:
+      - app/services/offer_calculator_service.rb
+      - app/views/shared/_offer_card.html.erb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-27:
+    status: covered
+    evidence:
+      - app/services/salesforce_service.rb
+      - app/services/offer_calculator_service.rb
+      - app/views/shared/_offer_card.html.erb
+  CH-OUT-28:
+    status: covered
+    evidence:
+      - app/views/shared/_offer_card.html.erb
+      - app/helpers/vom_script_helper.rb
+  CH-OUT-29:
+    status: covered
+    evidence:
+      - app/services/salesforce_service.rb
+      - app/views/shared/_offer_card.html.erb
+  CH-OUT-30:
+    status: partial
+    evidence:
+      - app/helpers/vom_script_helper.rb
+    gaps:
+      - "Placeholder injection exists; no Handlebars-style conditionals evaluation."
+

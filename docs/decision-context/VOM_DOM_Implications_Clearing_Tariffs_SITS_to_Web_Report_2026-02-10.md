@@ -10,6 +10,11 @@ email_context: "Thread excerpt provided by user (Lian Eveleigh, Clare Martin, Ju
 
 # High-level implications for VOM/DOM work (Clearing tariffs)
 
+## Introduction (for Tom)
+This note is a situation-awareness summary of recent conversations between the SRS project team and senior leadership in Marcoms about Clearing Tariffs, SITS -> web dependencies, and related delivery ownership for 2026.
+
+The purpose is to highlight the implications for current DOM/VOM plans rather than restate full project history. The main concern is governance drift: if the work attracts additional senior stakeholders as active decision-makers, we risk slower decisions, reduced delivery autonomy, and increased friction against agreed timelines.
+
 ## Executive summary
 The documents in `SITS to Web Change Requests | Clearing Tariffs | Future Fees` confirm Clearing Tariff is a first-class requirement for Clearing 2026 (course page display and DOM eligibility), but the preferred technical route (SITS -> Web automation via R2 integration) is unlikely to land by late July 2026.
 
