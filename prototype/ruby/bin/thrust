@@ -1,5 +1,5 @@
-#!/usr/bin/env ruby
-require "rubygems"
-require "bundler/setup"
+#!/usr/bin/env bash
+set -euo pipefail
 
-load Gem.bin_path("thruster", "thrust")
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "${SCRIPT_DIR}/toolchain" ruby "${SCRIPT_DIR}/thrust.rb" "$@"

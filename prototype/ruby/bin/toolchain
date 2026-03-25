@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+APP_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+REQUESTED_RUBY="$(tr -d '\r\n' < "${APP_ROOT}/.ruby-version" 2>/dev/null || true)"
+SHARED_BUNDLE_PATH="$(cd "${APP_ROOT}/.." && pwd)/.uop-dom-2026-bundle"
+
+declare -a CANDIDATES=()
+
+if [[ -n "${REQUESTED_RUBY}" ]]; then
+  CANDIDATES+=(
+    "/opt/homebrew/opt/${REQUESTED_RUBY}/bin"
+    "/usr/local/opt/${REQUESTED_RUBY}/bin"
+  )
+fi
+
+CANDIDATES+=(
+  "/opt/homebrew/opt/ruby@3.2/bin"
+  "/usr/local/opt/ruby@3.2/bin"
+  "/opt/homebrew/opt/ruby/bin"
+  "/usr/local/opt/ruby/bin"
+)
+
+for candidate in "${CANDIDATES[@]}"; do
+  if [[ -x "${candidate}/ruby" ]]; then
+    export PATH="${candidate}:${PATH}"
+    break
+  fi
+done
+
+export BUNDLE_PATH="${BUNDLE_PATH:-${SHARED_BUNDLE_PATH}}"
+
+exec "$@"

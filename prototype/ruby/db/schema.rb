@@ -10,14 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_07_163553) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_16_182000) do
   create_table "applicants", force: :cascade do |t|
     t.text "alert_reason"
+    t.string "clearing_course_code"
+    t.boolean "clearing_gcse_requirements_met"
+    t.string "clearing_level"
+    t.boolean "clearing_other_requirements_met"
+    t.integer "clearing_tariff_points"
     t.datetime "created_at", null: false
     t.string "current_status"
     t.date "date_of_birth"
+    t.boolean "dom_offer_made", default: false, null: false
     t.string "email"
     t.string "full_name"
+    t.integer "intake_year", null: false
+    t.string "person_uid", null: false
     t.string "phone"
     t.string "prior_interest"
     t.string "residency"
@@ -25,8 +33,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_07_163553) do
     t.string "student_id"
     t.string "ucas_id", limit: 10
     t.datetime "updated_at", null: false
+    t.boolean "vom_offer_made", default: false, null: false
+    t.index ["intake_year"], name: "index_applicants_on_intake_year"
+    t.index ["person_uid", "intake_year"], name: "index_applicants_on_person_uid_and_intake_year"
+    t.index ["person_uid", "intake_year"], name: "index_applicants_unique_dom_vom_offer_per_person_intake", unique: true, where: "dom_offer_made = 1 OR vom_offer_made = 1"
+    t.index ["person_uid", "intake_year"], name: "index_applicants_unique_firm_status_per_person_intake", unique: true, where: "current_status IN ('U/F', 'C/F')"
+    t.index ["person_uid", "intake_year"], name: "index_applicants_unique_insurance_status_per_person_intake", unique: true, where: "current_status IN ('U/I', 'C/I')"
+    t.index ["person_uid"], name: "index_applicants_on_person_uid"
     t.index ["student_id"], name: "index_applicants_on_student_id"
     t.index ["ucas_id"], name: "index_applicants_on_ucas_id"
+    t.check_constraint "NOT (dom_offer_made = 1 AND vom_offer_made = 1)", name: "chk_applicants_dom_vom_mutually_exclusive"
   end
 
   create_table "clearing_enquiries", force: :cascade do |t|

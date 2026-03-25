@@ -1,7 +1,5 @@
-#!/usr/bin/env ruby
-require "rubygems"
-require "bundler/setup"
+#!/usr/bin/env bash
+set -euo pipefail
 
-ARGV.unshift("--ensure-latest")
-
-load Gem.bin_path("brakeman", "brakeman")
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "${SCRIPT_DIR}/toolchain" ruby "${SCRIPT_DIR}/brakeman.rb" "$@"

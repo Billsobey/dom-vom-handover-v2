@@ -1,0 +1,24 @@
+<aside class="call-script-panel">
+  <div class="call-script-panel__hero">
+    <h2 class="call-script-panel__title"><%= local_assigns.fetch(:title, "Call handler script") %></h2>
+  </div>
+
+  <div class="call-script-panel__body">
+    <%= current_vom_script(include_heading: false) %>
+
+    <% if local_assigns[:extra_partial].present? %>
+      <div class="call-script-panel__extra">
+        <%= render local_assigns[:extra_partial] %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if vom_screen_id.present? %>
+    <span class="screen-id-pill screen-id-pill--vom"
+          role="button"
+          tabindex="0"
+          title="Click to copy"
+          aria-label="Copy screen identifier <%= vom_screen_id %>"
+          data-screen-id-copy="<%= vom_screen_id %>"><%= vom_screen_id %></span>
+  <% end %>
+</aside>

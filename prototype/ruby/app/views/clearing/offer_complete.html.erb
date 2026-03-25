@@ -1,96 +1,134 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero" style="background-color: #0066CC;">
-    <h2 class="hero-title"><%= @capture_mode == 'complete' ? 'Confirmation sent' : 'Capture details' %></h2>
-  </div>
-
-  <div class="details-capture">
-    <% if @capture_mode == 'confirm' %>
-      <h2 class="details-title">Record found</h2>
-      <p class="details-subtitle">
-        We found your details on our system. Please confirm they are correct:
-      </p>
-
-      <%= form_with url: clearing_offer_complete_path, method: :post, local: true, class: "details-form" do |f| %>
-        <%= f.hidden_field :ucas_id, value: @ucas_id %>
-
-        <div class="details-field">
-          <label class="details-label">Full name</label>
-          <%= f.text_field :full_name, value: @full_name, class: "details-input", required: true %>
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--capture <%= 'journey-card--capture-new' if @capture_mode == 'new' %> <%= 'journey-card--capture-complete' if @capture_mode == 'complete' %>">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
         </div>
 
-        <div class="details-field">
-          <label class="details-label">Date of birth</label>
-          <%= f.date_field :date_of_birth, value: @date_of_birth, class: "details-input", required: true %>
-        </div>
-
-        <div class="details-field">
-          <label class="details-label">Email address</label>
-          <%= f.email_field :email, value: @email, class: "details-input", required: true %>
-        </div>
-
-        <div class="details-field">
-          <label class="details-label">Mobile number</label>
-          <%= f.telephone_field :phone, value: @phone, class: "details-input", required: true %>
-        </div>
-
-        <%= f.submit "Confirm and send email", class: "details-submit-btn" %>
-      <% end %>
-    <% elsif @capture_mode == 'new' %>
-      <h2 class="details-title">Enter your details</h2>
-      <p class="details-subtitle">
-        We'll use these to create your Clearing Enquiry and send confirmation.
-      </p>
-
-      <%= form_with url: clearing_offer_complete_path, method: :post, local: true, class: "details-form" do |f| %>
-        <%= f.hidden_field :ucas_id, value: @ucas_id %>
-
-        <div class="details-field">
-          <label class="details-label">Full name (as on UCAS application)</label>
-          <%= f.text_field :full_name, value: @full_name, class: "details-input", required: true %>
-        </div>
-
-        <div class="details-field">
-          <label class="details-label">Date of birth</label>
-          <%= f.date_field :date_of_birth, value: @date_of_birth, class: "details-input", required: true %>
-        </div>
-
-        <div class="details-field">
-          <label class="details-label">Email address</label>
-          <%= f.email_field :email, value: @email, class: "details-input", required: true %>
-        </div>
-
-        <div class="details-field">
-          <label class="details-label">Mobile number</label>
-          <%= f.telephone_field :phone, value: @phone, class: "details-input", required: true %>
-        </div>
-
-        <%= f.submit "Submit and send confirmation", class: "details-submit-btn" %>
-      <% end %>
-    <% elsif @capture_mode == 'complete' %>
-      <div class="details-success-icon">✓</div>
-      <h2 class="details-title">Confirmation sent</h2>
-
-      <div class="details-confirm-box">
-        <p><strong>Enquiry reference:</strong> <%= @enquiry_id %></p>
-        <p><strong>Confirmation sent to:</strong> <%= @email %></p>
+        <%= render "shared/journey_progress" %>
       </div>
 
-      <div class="details-next-steps">
-        <h3>Next steps</h3>
-        <p>
-          To secure your place, apply through your <strong>UCAS Hub</strong> as soon as possible.
-        </p>
-        <ul>
-          <li><strong>Institution code:</strong> P60</li>
-          <li><strong>Course code:</strong> <%= @course_code %></li>
-        </ul>
-        <p class="details-warning">
-          Courses can fill up quickly during Clearing — please don't delay!
-        </p>
-      </div>
+      <div class="journey-card__body journey-card__body--capture">
+        <% if flash[:alert].present? %>
+          <p class="journey-card__error"><%= flash[:alert] %></p>
+        <% end %>
 
-      <%= link_to "Go to UCAS Hub", "https://www.ucas.com/dashboard", target: "_blank", rel: "noopener noreferrer", class: "details-submit-btn" %>
-    <% end %>
+        <% if @capture_mode == 'confirm' %>
+          <h1 class="journey-card__question">Confirm details</h1>
+          <p class="journey-card__lede journey-card__lede--application">
+            We found a matching UCAS record. Check the details before continuing.
+          </p>
+
+          <div class="journey-summary">
+            <div class="journey-summary__section">
+              <div class="journey-summary__row">
+                <h2 class="journey-summary__label">Matched record</h2>
+                <span class="journey-summary__value">UCAS Personal ID: <%= @ucas_id.presence || 'Not provided' %></span>
+              </div>
+            </div>
+          </div>
+
+          <%= form_with url: clearing_offer_complete_path, method: :post, local: true, class: "journey-form journey-form--capture" do |f| %>
+            <%= f.hidden_field :ucas_id, value: @ucas_id %>
+
+            <div class="journey-field">
+              <%= f.label :full_name, "Full name", class: "journey-field__label" %>
+              <%= f.text_field :full_name, value: @full_name, class: "journey-input", required: true %>
+            </div>
+
+            <div class="journey-form-grid">
+              <div class="journey-field">
+                <%= f.label :date_of_birth, "Date of birth", class: "journey-field__label" %>
+                <%= f.date_field :date_of_birth, value: @date_of_birth, class: "journey-input", required: true %>
+              </div>
+
+              <div class="journey-field">
+                <%= f.label :phone, "Mobile number", class: "journey-field__label" %>
+                <%= f.telephone_field :phone, value: @phone, class: "journey-input", required: true %>
+              </div>
+            </div>
+
+            <div class="journey-field">
+              <%= f.label :email, "Email address", class: "journey-field__label" %>
+              <%= f.email_field :email, value: @email, class: "journey-input", required: true %>
+            </div>
+
+            <div class="journey-actions">
+              <%= link_to @capture_back_path, class: "secondary-btn journey-back-btn" do %>
+                <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+                <span>Back</span>
+              <% end %>
+
+              <%= button_tag type: "submit", class: "primary-btn residency-next" do %>
+                <span>Confirm and send</span>
+                <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+              <% end %>
+            </div>
+          <% end %>
+        <% elsif @capture_mode == 'new' %>
+          <h1 class="journey-card__question">Share your details</h1>
+          <p class="journey-card__lede journey-card__lede--capture-intro">
+            We just need a few contact details so we can prepare your digital offer for
+            <strong><%= @course_name.presence || 'your selected course' %></strong>.
+          </p>
+
+          <%= form_with url: clearing_offer_complete_path, method: :post, local: true, class: "journey-form journey-form--capture journey-form--capture-new" do |f| %>
+            <%= f.hidden_field :ucas_id, value: @ucas_id %>
+
+            <div class="journey-field">
+              <%= f.label :full_name, "Full name", class: "journey-field__label journey-field__label--capture-new" %>
+              <%= f.text_field :full_name, value: @full_name, class: "journey-input", required: true %>
+            </div>
+
+            <div class="journey-field">
+              <%= f.label :date_of_birth, "Date of birth", class: "journey-field__label journey-field__label--capture-new" %>
+              <%= f.date_field :date_of_birth, value: @date_of_birth, class: "journey-input", required: true %>
+            </div>
+
+            <div class="journey-field">
+              <%= f.label :email, "Email address", class: "journey-field__label journey-field__label--capture-new" %>
+              <%= f.email_field :email, value: @email, class: "journey-input", required: true %>
+            </div>
+
+            <div class="journey-field">
+              <%= f.label :phone, "Mobile number", class: "journey-field__label journey-field__label--capture-new" %>
+              <%= f.telephone_field :phone, value: @phone, class: "journey-input", required: true %>
+            </div>
+
+            <div class="journey-field">
+              <%= f.label :address, "Address including postcode", class: "journey-field__label journey-field__label--capture-new" %>
+              <%= f.text_field :address, value: @address, class: "journey-input", required: true %>
+            </div>
+
+            <div class="journey-consent">
+              <label class="journey-consent__label" for="privacy_notice_acknowledged">
+                <%= check_box_tag :privacy_notice_acknowledged, "1", @privacy_notice_acknowledged, required: true, class: "journey-consent__input" %>
+                <span class="journey-consent__text">
+                  I have read the
+                  <a href="https://www.plymouth.ac.uk/privacy" target="_blank" rel="noopener noreferrer" class="journey-inline-link">privacy notice</a>
+                  and understand how my information will be used.
+                </span>
+              </label>
+            </div>
+
+            <div class="journey-actions journey-actions--capture-new">
+              <%= link_to @capture_back_path, class: "secondary-btn journey-back-btn" do %>
+                <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+                <span>Back</span>
+              <% end %>
+
+              <%= button_tag type: "submit", class: "primary-btn residency-next" do %>
+                <span>Complete your enquiry</span>
+                <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
   </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
 </div>

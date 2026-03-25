@@ -1,38 +1,114 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">Start a course in 2026</h2>
-  </div>
-  
-  <div class="content">
-    <h1 class="question">Choose your course of interest</h1>
-    
-    <%= form_with url: clearing_course_select_path, method: :post, local: true do |f| %>
-      <%= f.select :course_code, 
-          options_for_select([
-            ['Select a course...', ''],
-            ['BA (Hons) History', 'V100'],
-            ['BSc (Hons) Psychology', 'C800'],
-            ['BSc (Hons) Psychology with Foundation', 'C801'],
-            ['BSc (Hons) Adult Nursing', 'B741'],
-            ['MPharm (Hons) Pharmacy', 'M102'],
-            ['BMBS Medicine', 'A100'],
-            ['BDS Dental Surgery', 'A206']
-          ], params[:course_code].presence || session[:form_data]&.[](:course_code)),
-          {},
-          class: 'dropdown',
-          required: true %>
-      
-      <%= f.hidden_field :level, value: params[:level] %>
-      
-      <% selected_course_code = (params[:course_code].presence || session[:form_data]&.[](:course_code)).to_s.upcase %>
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--application journey-card--course-select journey-card--with-meta">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
 
-      <div class="nav">
-        <%= link_to 'Back', clearing_level_select_path, class: 'nav-btn' %>
-        <%= f.submit 'Next',
-            class: 'primary-btn',
-            data: { course_next: true } %>
+        <%= render "shared/journey_progress" %>
       </div>
-    <% end %>
+
+      <div class="journey-card__body journey-card__body--application">
+        <% selected_course = @courses.find { |course| course.code == @selected_course_code } %>
+        <% selected_level = session.dig(:form_data, :level).to_s.upcase %>
+        <% level_label =
+             case selected_level
+             when "UG" then "Undergraduate"
+             when "PG" then "Postgraduate"
+             end %>
+
+        <% if level_label.present? %>
+          <p class="journey-meta-line"><%= level_label %></p>
+        <% end %>
+        <h1 class="journey-card__question journey-card__question--course-select">Which course are you hoping to apply for?</h1>
+        <p class="journey-card__lede journey-card__lede--course-select">
+          Select the course you are interested in and we’ll check eligibility next.
+        </p>
+
+        <%= form_with url: clearing_course_select_path, method: :post, local: true, class: "journey-form" do |f| %>
+          <% if @course_error.present? || flash[:alert].present? %>
+            <p class="journey-card__error"><%= @course_error.presence || flash[:alert] %></p>
+          <% end %>
+
+          <div class="journey-field journey-field--course-select">
+            <div class="journey-course-search" data-course-search>
+              <button type="button"
+                      class="journey-course-search__trigger"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      data-course-search-trigger>
+                <span class="journey-course-search__display <%= 'journey-course-search__display--placeholder' unless selected_course %>"
+                      data-course-search-display>
+                  <%= selected_course ? "#{selected_course.code} - #{selected_course.name}" : "Select a course" %>
+                </span>
+                <span class="material-icons journey-course-search__icon" aria-hidden="true" data-course-search-icon>expand_more</span>
+              </button>
+
+              <div class="journey-course-search__panel" data-course-search-panel hidden>
+                <div class="journey-course-search__input-wrap">
+                  <input type="text"
+                         class="journey-course-search__input"
+                         placeholder="Type to search..."
+                         autocomplete="off"
+                         aria-label="Search courses"
+                         data-course-search-input>
+                  <button type="button"
+                          class="journey-course-search__collapse"
+                          aria-label="Close course list"
+                          data-course-search-collapse>
+                    <span class="material-icons journey-course-search__icon journey-course-search__icon--expanded" aria-hidden="true">expand_more</span>
+                  </button>
+                </div>
+
+                <div class="journey-course-search__options" role="listbox" data-course-search-options>
+                  <% @courses.each do |course| %>
+                    <% option_label = "#{course.code} - #{course.name}" %>
+                    <button type="button"
+                            class="journey-course-search__option<%= ' journey-course-search__option--selected' if course.code == @selected_course_code %>"
+                            role="option"
+                            aria-selected="<%= course.code == @selected_course_code %>"
+                            data-course-search-option
+                            data-course-code="<%= course.code %>"
+                            data-course-label="<%= option_label %>"
+                            data-course-name="<%= course.name %>">
+                      <%= option_label %>
+                    </button>
+                  <% end %>
+                </div>
+
+                <p class="journey-course-search__empty" data-course-search-empty hidden>No matching courses found.</p>
+              </div>
+            </div>
+
+            <%= f.hidden_field :course_code,
+                value: selected_course&.code,
+                data: { course_search_hidden: true } %>
+          </div>
+
+          <%= f.hidden_field :level, value: params[:level].presence || session[:form_data]&.[](:level) %>
+
+          <p class="journey-inline-note">
+            Are you looking for a <b>top-up course</b>?
+            <%= link_to "Learn how top-up courses work at Plymouth", clearing_top_up_info_path, class: "journey-inline-link" %>.
+          </p>
+
+          <div class="journey-actions">
+            <%= link_to clearing_level_select_path, class: "secondary-btn journey-back-btn" do %>
+              <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+              <span>Back</span>
+            <% end %>
+
+            <%= button_tag type: "submit", class: "primary-btn residency-next", data: { course_next: true } do %>
+              <span>Next</span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </section>
   </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
 </div>

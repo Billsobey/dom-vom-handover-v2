@@ -1,0 +1,70 @@
+<%
+  no_vacancies_route = @admissions_support_reason == "no_vacancies"
+  course_context =
+    if @course.present?
+      "<strong>#{@course.code}</strong> #{@course.name}"
+    elsif @course_code.present?
+      "<strong>#{@course_code}</strong>"
+    else
+      "your selected course"
+    end
+
+  lead =
+    if no_vacancies_route
+      "There are currently no viable alternative vacancies for this route in Clearing, so Admissions need to review the enquiry directly."
+    else
+      "We couldn’t match that UCAS number in this journey, so our Admissions team needs to review the enquiry directly."
+    end
+
+  sections =
+    if no_vacancies_route
+      [
+        {
+          label: "Course currently full",
+          content_html: "#{course_context} currently has no cross-sell alternatives with vacancies in this journey.".html_safe
+        },
+        {
+          label: "What to do next",
+          content_html: "Admissions can review wider course-family options and next steps. Call <strong>+44 (0)1752 585858</strong> to continue.".html_safe
+        }
+      ]
+    else
+      [
+        {
+          label: "What to do next",
+          content_html: "We can warm transfer you to Admissions now, or you can call <strong>+44 (0)1752 585858</strong> when you're ready.".html_safe
+        }
+      ]
+    end
+
+  note_copy =
+    if no_vacancies_route
+      "Admissions can review options beyond the current digital cross-sell list when no alternatives are available."
+    else
+      "Admissions can check UCAS record issues, identity mismatches, and any status-check exceptions that need manual review."
+    end
+
+  back_path =
+    if no_vacancies_route
+      clearing_course_select_path
+    else
+      status_check_index_path(ucas_id: @ucas_id, lookup_state: "not_found", has_ucas_number: "yes")
+    end
+%>
+
+<%= render "shared/journey_info_screen",
+  badge_label: "Admissions support",
+  badge_class: "journey-result__badge--progress",
+  question: "Please contact Admissions.",
+  lead: lead,
+  sections: sections,
+  note_cards: [
+    {
+      type: "journey-note-card--info",
+      title: "Why this route",
+      copy_html: note_copy
+    }
+  ],
+  back_path: back_path,
+  primary_label: "Call Admissions",
+  primary_url: "tel:+441752585858" %>

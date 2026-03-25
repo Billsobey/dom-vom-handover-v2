@@ -1,0 +1,69 @@
+<div class="journey-stage journey-stage--status-check">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--status journey-card__body--email-verify">
+        <h1 class="journey-card__question">Check your email</h1>
+        <p class="journey-card__lede journey-card__lede--application">
+          We’ve sent a 4-digit code to <strong><%= @email.presence || "your email address" %></strong> to verify your email address.
+        </p>
+        <p class="journey-card__lede journey-card__lede--application">Enter it below to continue</p>
+
+        <%= form_with url: status_check_email_verification_path, method: :post, local: true, class: "journey-form journey-form--email-verify", data: { turbo: false, verification_code_form: true } do %>
+          <%= hidden_field_tag :view, view_mode.upcase %>
+          <%= hidden_field_tag :verification_code, @verification_code, data: { verification_code_hidden: true } %>
+
+          <% if @verification_notice.present? %>
+            <p class="journey-card__lede journey-card__lede--application"><strong><%= @verification_notice %></strong></p>
+          <% end %>
+
+          <% if @verification_code_state == :blank %>
+            <p class="journey-card__error"><%= @verification_error.presence || "Enter the 4-digit verification code." %></p>
+          <% elsif @verification_code_state == :invalid %>
+            <p class="journey-card__error"><%= @verification_error.presence || "That code is incorrect. Please try again." %></p>
+          <% elsif @verification_error.present? %>
+            <p class="journey-card__error"><%= @verification_error %></p>
+          <% end %>
+
+          <div class="verification-code" role="group" aria-label="4-digit verification code">
+            <% code_digits = @verification_code.to_s.gsub(/\D/, "").ljust(4).chars.first(4) %>
+            <% 4.times do |index| %>
+              <input
+                type="text"
+                maxlength="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="<%= index.zero? ? 'one-time-code' : 'off' %>"
+                class="verification-code__digit <%= 'verification-code__digit--error' if @verification_code_state.in?([:blank, :invalid]) %>"
+                value="<%= code_digits[index] == ' ' ? '' : code_digits[index] %>"
+                data-verification-code-digit="<%= index %>"
+                aria-label="Verification digit <%= index + 1 %>">
+            <% end %>
+          </div>
+
+          <p class="journey-card__lede journey-card__lede--application">
+            Check your junk or spam folder, or
+            <%= button_tag "request a new code", type: "submit", name: "verification_action", value: "resend", class: "journey-inline-button" %>
+          </p>
+
+          <div class="journey-actions journey-actions--email-verify">
+            <%= button_tag type: "submit", name: "verification_action", value: "verify", class: "primary-btn residency-next" do %>
+              <span>Continue</span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
+</div>

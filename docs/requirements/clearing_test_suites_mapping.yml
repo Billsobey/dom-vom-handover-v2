@@ -1,6 +1,6 @@
 source:
-  path: ../Projects/Digital Offer Making/docs/Clearing_Test_Suites.md
-  note: "Single source of truth. Do not copy into this Rails app yet."
+  path: ./docs/requirements/Clearing_Test_Suites.md
+  note: "Handover v2 source of truth with ID continuity. Existing IDs retained; new IDs extend schema families."
 
 items:
   CH-UT-01:
@@ -139,7 +139,9 @@ items:
   CH-OUT-12:
     status: covered
     evidence:
-      - app/services/offer_calculator_service.rb
+      - app/controllers/clearing_controller.rb
+      - app/services/salesforce_service.rb
+      - app/views/clearing/entry_requirements.html.erb
       - app/views/shared/_offer_card.html.erb
   CH-OUT-13:
     status: covered
@@ -158,9 +160,14 @@ items:
       - app/services/offer_calculator_service.rb
       - app/views/shared/_offer_card.html.erb
   CH-OUT-16:
-    status: missing
+    status: partial
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/clearing/entry_requirements.html.erb
+      - app/views/shared/_offer_card.html.erb
+      - app/helpers/vom_script_helper.rb
     gaps:
-      - "Offer conditions are not modelled/captured; only generic compliance messaging exists."
+      - "Interview/portfolio conditions are communicated, but Salesforce VOM-specific capture/tick semantics are not modelled."
   CH-OUT-17:
     status: covered
     evidence:
@@ -200,6 +207,7 @@ items:
   CH-OUT-23:
     status: covered
     evidence:
+      - app/views/clearing/entry_requirements.html.erb
       - app/views/shared/_offer_card.html.erb
   CH-OUT-24:
     status: partial
@@ -244,3 +252,131 @@ items:
     gaps:
       - "Placeholder injection exists; no Handlebars-style conditionals evaluation."
 
+  CH-UT-15:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/views/status_check/verification.html.erb
+      - test/integration/status_check_verification_flow_test.rb
+  CH-UT-16:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/views/status_check/email_verification.html.erb
+      - test/integration/status_check_verification_flow_test.rb
+  CH-UT-17:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - test/integration/status_check_verification_flow_test.rb
+  CH-UT-18:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - test/integration/status_check_verification_flow_test.rb
+  CH-UT-19:
+    status: covered
+    evidence:
+      - app/views/clearing/course_select.html.erb
+      - app/views/clearing/top_up_info.html.erb
+      - test/integration/clearing_course_exclusions_test.rb
+  CH-UT-20:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/clearing/no_vacancies.html.erb
+      - test/integration/clearing_course_exclusions_test.rb
+  CH-UT-21:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/status_check/admissions_support.html.erb
+      - test/integration/clearing_course_exclusions_test.rb
+  CH-UT-22:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/controllers/clearing_controller.rb
+      - test/integration/clearing_course_exclusions_test.rb
+
+  CH-OUT-31:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - test/integration/clearing_entry_requirements_flow_test.rb
+  CH-OUT-32:
+    status: covered
+    evidence:
+      - app/views/clearing/entry_requirements.html.erb
+      - test/integration/clearing_entry_requirements_flow_test.rb
+  CH-OUT-33:
+    status: covered
+    evidence:
+      - app/services/salesforce_service.rb
+      - app/services/clearing_outcome_mapper.rb
+      - test/integration/clearing_entry_requirements_flow_test.rb
+  CH-OUT-34:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/services/salesforce_service.rb
+      - test/integration/clearing_course_exclusions_test.rb
+  CH-OUT-35:
+    status: covered
+    evidence:
+      - app/services/salesforce_service.rb
+      - app/services/clearing_outcome_mapper.rb
+      - test/integration/clearing_outcome_flow_test.rb
+  CH-OUT-36:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/services/clearing_outcome_mapper.rb
+      - test/integration/clearing_outcome_flow_test.rb
+  CH-OUT-37:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/services/clearing_outcome_mapper.rb
+      - test/integration/clearing_outcome_flow_test.rb
+  CH-OUT-38:
+    status: covered
+    evidence:
+      - app/services/clearing_outcome_mapper.rb
+      - test/integration/clearing_outcome_flow_test.rb
+  CH-OUT-39:
+    status: covered
+    evidence:
+      - app/services/salesforce_service.rb
+      - app/services/offer_calculator_service.rb
+      - test/integration/clearing_outcome_flow_test.rb
+  CH-OUT-40:
+    status: covered
+    evidence:
+      - app/services/salesforce_service.rb
+      - test/integration/clearing_outcome_flow_test.rb
+  CH-OUT-41:
+    status: covered
+    evidence:
+      - app/services/clearing_outcome_mapper.rb
+      - app/controllers/clearing_controller.rb
+  CH-OUT-42:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/clearing/offer_complete.html.erb
+  CH-OUT-43:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+  CH-OUT-44:
+    status: covered
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - test/integration/clearing_outcome_flow_test.rb
+  CH-OUT-45:
+    status: covered
+    evidence:
+      - app/controllers/status_check_controller.rb
+      - app/views/status_check/admissions_support.html.erb
+      - test/integration/clearing_course_exclusions_test.rb

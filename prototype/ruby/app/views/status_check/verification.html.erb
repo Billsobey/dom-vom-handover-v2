@@ -1,0 +1,106 @@
+<div class="journey-stage journey-stage--status-check">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--status">
+        <h1 class="journey-card__question">Can we verify your record another way?</h1>
+        <p class="journey-card__lede journey-card__lede--application">
+          If you have applied with us before, choose one way for us to search for your record.
+        </p>
+        <p class="journey-card__lede journey-card__lede--application">
+          You only need to try one option. If you do not have either, you can continue to a new Clearing enquiry.
+        </p>
+
+        <%= form_with url: status_check_verification_path, method: :post, local: true, class: "journey-form", data: { turbo: false, verification_mode_form: true } do |f| %>
+          <%= hidden_field_tag :view, view_mode.upcase %>
+
+          <% if @lookup_state == :blank %>
+            <p class="journey-card__error"><%= @verification_error.presence || "Enter the requested details, or select that you do not have an email address or SRN." %></p>
+          <% elsif @lookup_state == :invalid %>
+            <p class="journey-card__error"><%= @verification_error.presence || "Enter a valid email address or Student Reference Number." %></p>
+          <% elsif @lookup_state == :not_found %>
+            <p class="journey-card__error"><%= @verification_error.presence || "We couldn’t find a record matching those details. Please check and try again." %></p>
+          <% elsif @verification_error.present? %>
+            <p class="journey-card__error"><%= @verification_error %></p>
+          <% end %>
+
+          <fieldset class="journey-choice-list">
+            <legend class="visually-hidden">Choose how to continue</legend>
+
+            <label class="journey-choice">
+              <%= f.radio_button :verification_mode, "email", class: "journey-choice__input", checked: @verification_mode == "email", data: { verification_mode_option: true } %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label">Yes, I have an email address I've used with you previously</span>
+            </label>
+
+            <div data-verification-details-panel="email" <%= "hidden" unless @verification_mode == "email" %>>
+              <div class="journey-field">
+                <%= f.label :email, "Email address used previously", class: "journey-field__label" %>
+                <%= f.email_field :email,
+                    value: @email,
+                    placeholder: "name@example.com",
+                    class: "journey-input #{'journey-input--error' if @lookup_state.present?}",
+                    autocomplete: "email",
+                    disabled: @verification_mode != "email" %>
+              </div>
+            </div>
+
+            <label class="journey-choice">
+              <%= f.radio_button :verification_mode, "student_reference", class: "journey-choice__input", checked: @verification_mode == "student_reference", data: { verification_mode_option: true } %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label">Yes, I have a Student Reference Number (SRN)</span>
+            </label>
+
+            <div data-verification-details-panel="student_reference" <%= "hidden" unless @verification_mode == "student_reference" %>>
+              <div class="journey-field">
+                <%= f.label :student_reference, "Student Reference Number (SRN)", class: "journey-field__label" %>
+                <%= f.text_field :student_reference,
+                    value: @student_reference,
+                    class: "journey-input #{'journey-input--error' if @lookup_state.present?}",
+                    autocomplete: "off",
+                    disabled: @verification_mode != "student_reference" %>
+              </div>
+
+              <div class="journey-field">
+                <%= f.label :student_reference_date_of_birth, "Date of birth", class: "journey-field__label" %>
+                <%= f.date_field :student_reference_date_of_birth,
+                    value: @student_reference_date_of_birth,
+                    class: "journey-input #{'journey-input--error' if @lookup_state.present?}",
+                    autocomplete: "bday",
+                    disabled: @verification_mode != "student_reference" %>
+              </div>
+            </div>
+
+            <label class="journey-choice">
+              <%= f.radio_button :verification_mode, "no_identifier", class: "journey-choice__input", checked: @verification_mode == "no_identifier", data: { verification_mode_option: true } %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label">No, I don't have an email address or SRN registered with University of Plymouth</span>
+            </label>
+          </fieldset>
+
+          <div class="journey-actions">
+            <%= link_to status_check_index_path(has_ucas_number: "no"), class: "secondary-btn journey-back-btn" do %>
+              <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+              <span>Back</span>
+            <% end %>
+
+            <%= button_tag type: "submit", class: "primary-btn residency-next" do %>
+              <span>Next</span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
+</div>

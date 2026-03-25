@@ -1,15 +1,114 @@
 import "@hotwired/turbo-rails"
 
-// DOM/VOM View Mode Toggle with Session Storage
-document.addEventListener('turbo:load', () => {
+let initializedBody = null;
+
+function initializePage() {
+  if (!document.body || document.body === initializedBody) return;
+  initializedBody = document.body;
+
+  syncHeaderOffset();
+  initScreenIdClipboard();
   initViewModeToggle();
   initTileSelectors();
+  initCourseSearch();
   initFormValidation();
+  initUcasAvailabilityToggle();
+  initVerificationModeToggle();
+  initEmailVerificationCodeInput();
   initUcasFormatter();
   initUcasLookupSearchButton();
   initTariffCalculator();
+  initFoundationAlternativePicker();
   initTariffHelper();
-});
+}
+
+// DOM/VOM View Mode Toggle with Session Storage
+document.addEventListener('DOMContentLoaded', initializePage);
+document.addEventListener('turbo:load', initializePage);
+
+let headerOffsetBound = false;
+
+function syncHeaderOffset() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+
+  document.body.style.setProperty('--site-header-offset', `${header.offsetHeight}px`);
+
+  if (!headerOffsetBound) {
+    window.addEventListener('resize', syncHeaderOffset);
+    headerOffsetBound = true;
+  }
+}
+
+function initScreenIdClipboard() {
+  const badges = document.querySelectorAll('[data-screen-id-copy]');
+  badges.forEach((badge) => {
+    if (badge.dataset.copyInitialized === 'true') return;
+    badge.dataset.copyInitialized = 'true';
+
+    const handleCopy = async () => {
+      const value = badge.dataset.screenIdCopy || '';
+      if (!value) return;
+
+      const copied = await copyTextToClipboard(value);
+      badge.classList.toggle('is-copied', copied);
+      badge.textContent = copied ? 'Copied' : 'Copy failed';
+
+      window.setTimeout(() => {
+        badge.classList.remove('is-copied');
+        badge.textContent = value;
+      }, 1000);
+    };
+
+    badge.addEventListener('click', handleCopy);
+    badge.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      handleCopy();
+    });
+  });
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {
+      // Fall back to execCommand copy.
+    }
+  }
+
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'absolute';
+  textarea.style.left = '-9999px';
+  document.body.appendChild(textarea);
+
+  const selection = document.getSelection();
+  const savedRange =
+    selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+
+  textarea.select();
+  textarea.setSelectionRange(0, textarea.value.length);
+
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch (error) {
+    copied = false;
+  }
+
+  document.body.removeChild(textarea);
+
+  if (savedRange && selection) {
+    selection.removeAllRanges();
+    selection.addRange(savedRange);
+  }
+
+  return copied;
+}
 
 // View Mode Toggle (DOM/VOM)
 function initViewModeToggle() {
@@ -52,50 +151,146 @@ function initTileSelectors() {
   });
 }
 
+function initCourseSearch() {
+  const searchRoot = document.querySelector('[data-course-search]');
+  if (!searchRoot || searchRoot.dataset.initialized === 'true') return;
+  searchRoot.dataset.initialized = 'true';
+
+  const form = searchRoot.closest('form');
+  const trigger = searchRoot.querySelector('[data-course-search-trigger]');
+  const display = searchRoot.querySelector('[data-course-search-display]');
+  const panel = searchRoot.querySelector('[data-course-search-panel]');
+  const input = searchRoot.querySelector('[data-course-search-input]');
+  const collapse = searchRoot.querySelector('[data-course-search-collapse]');
+  const hiddenInput = form ? form.querySelector('[data-course-search-hidden]') : null;
+  const empty = searchRoot.querySelector('[data-course-search-empty]');
+  const options = Array.from(searchRoot.querySelectorAll('[data-course-search-option]'));
+
+  if (!form || !trigger || !display || !panel || !input || !collapse || !hiddenInput) return;
+
+  const setExpanded = (expanded) => {
+    panel.hidden = !expanded;
+    trigger.hidden = expanded;
+    trigger.setAttribute('aria-expanded', String(expanded));
+
+    if (expanded) {
+      input.focus();
+      input.select();
+    } else {
+      input.value = '';
+      filterOptions('');
+      trigger.focus();
+    }
+  };
+
+  const updateDisplay = () => {
+    const selected = options.find((option) => option.dataset.courseCode === hiddenInput.value);
+    if (selected) {
+      display.textContent = selected.dataset.courseLabel || selected.textContent.trim();
+      display.classList.remove('journey-course-search__display--placeholder');
+    } else {
+      display.textContent = 'Select a course';
+      display.classList.add('journey-course-search__display--placeholder');
+    }
+  };
+
+  const updateSelectedState = () => {
+    options.forEach((option) => {
+      const selected = option.dataset.courseCode === hiddenInput.value;
+      option.setAttribute('aria-selected', String(selected));
+    });
+  };
+
+  const filterOptions = (query) => {
+    const normalized = query.trim().toLowerCase();
+    let visibleCount = 0;
+
+    options.forEach((option) => {
+      const haystack = `${option.dataset.courseLabel || ''} ${option.dataset.courseName || ''}`.toLowerCase();
+      const visible = normalized === '' || haystack.includes(normalized);
+      option.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    if (empty) empty.hidden = visibleCount > 0;
+  };
+
+  const selectOption = (option) => {
+    hiddenInput.value = option.dataset.courseCode || '';
+    hiddenInput.dispatchEvent(new Event('input', { bubbles: true }));
+    hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+    updateSelectedState();
+    updateDisplay();
+    input.value = '';
+    filterOptions('');
+    setExpanded(false);
+  };
+
+  trigger.addEventListener('click', () => setExpanded(true));
+  collapse.addEventListener('click', () => setExpanded(false));
+  input.addEventListener('input', () => filterOptions(input.value));
+
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setExpanded(false);
+    }
+  });
+
+  options.forEach((option) => {
+    option.addEventListener('click', () => selectOption(option));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!searchRoot.contains(event.target)) setExpanded(false);
+  });
+
+  updateSelectedState();
+  updateDisplay();
+  filterOptions('');
+  setExpanded(false);
+}
+
 // Form Validation Enhancements
 function initFormValidation() {
-  // Course selector - mirror prototype behaviour:
-  // - Enable "Next" only when a non-excluded course is selected.
-  // - Auto-continue immediately for excluded courses (Pharmacy/Medicine/Dentistry).
-  const courseSelect = document.querySelector(
-    'select[name="course_code"], select[name$="[course_code]"]',
+  // Course selector - keep progression consistent:
+  // - Require a course selection before enabling "Next" in fallback select UIs.
+  // - Never auto-submit on course selection; progression happens on "Next".
+  const courseField = document.querySelector(
+    '[data-course-search-hidden], select[name="course_code"], select[name$="[course_code]"]',
   );
-  if (courseSelect) {
-    const form = courseSelect.closest('form');
+  if (courseField) {
+    const form = courseField.closest('form');
     const submitButtons = form
       ? form.querySelectorAll('input[type="submit"], button[type="submit"]')
       : [];
-
-    const excluded = new Set(['M102', 'A100', 'A206']);
+    const useSearchPicker = courseField.hasAttribute('data-course-search-hidden');
 
     const update = () => {
-      const selected = (courseSelect.value || '').toUpperCase();
-      const isExcluded = excluded.has(selected);
-      const isValid = selected !== '' && !isExcluded;
+      const selected = (courseField.value || '').toUpperCase();
+      const isValid = selected !== '';
 
-      submitButtons.forEach((btn) => {
-        // Only gate the intended "Next" control on the course screen.
-        // Avoid breaking other submit buttons on the page.
-        const isCourseNext =
-          btn.dataset.courseNext === 'true' ||
-          btn.getAttribute('data-course-next') === 'true' ||
-          (btn.value || '').toLowerCase() === 'next' ||
-          (btn.textContent || '').trim().toLowerCase() === 'next';
-        if (!isCourseNext) return;
+      if (!useSearchPicker) {
+        submitButtons.forEach((btn) => {
+          // Only gate the intended "Next" control on the course screen.
+          // Avoid breaking other submit buttons on the page.
+          const isCourseNext =
+            btn.dataset.courseNext === 'true' ||
+            btn.getAttribute('data-course-next') === 'true' ||
+            (btn.value || '').toLowerCase() === 'next' ||
+            (btn.textContent || '').trim().toLowerCase() === 'next';
+          if (!isCourseNext) return;
 
-        btn.disabled = !isValid;
-        btn.style.opacity = isValid ? '1' : '0.5';
-      });
-
-      if (isExcluded && form) {
-        // Redirect to the exit page via the normal server flow.
-        if (typeof form.requestSubmit === 'function') form.requestSubmit();
-        else form.submit();
+          btn.disabled = !isValid;
+          btn.style.opacity = isValid ? '1' : '0.5';
+        });
       }
+
     };
 
     update();
-    courseSelect.addEventListener('change', update);
+    courseField.addEventListener('change', update);
+    courseField.addEventListener('input', update);
   }
   
   // Add visual feedback for form fields
@@ -113,6 +308,120 @@ function initFormValidation() {
     if (input.value) {
       input.classList.add('has-value');
     }
+  });
+}
+
+// UCAS availability toggle: reveal input only when "yes" is selected.
+function initUcasAvailabilityToggle() {
+  const forms = document.querySelectorAll('[data-ucas-availability-form]');
+  if (forms.length === 0) return;
+
+  forms.forEach((form) => {
+    if (form.dataset.availabilityInitialized === 'true') return;
+    form.dataset.availabilityInitialized = 'true';
+
+    const options = form.querySelectorAll('input[name="has_ucas_number"]');
+    const panel = form.querySelector('[data-ucas-input-panel]');
+    const detailInputs = panel ? panel.querySelectorAll('input[name="ucas_id"], input[name="date_of_birth"]') : [];
+    if (options.length === 0 || !panel) return;
+
+    const update = () => {
+      const selected = form.querySelector('input[name="has_ucas_number"]:checked');
+      const showInput = selected && selected.value === 'yes';
+
+      panel.hidden = !showInput;
+      panel.setAttribute('aria-hidden', String(!showInput));
+      detailInputs.forEach((input) => {
+        input.disabled = !showInput;
+      });
+
+      if (!showInput) {
+        detailInputs.forEach((input) => input.classList.remove('valid', 'invalid'));
+      }
+    };
+
+    options.forEach((option) => option.addEventListener('change', update));
+    update();
+  });
+}
+
+// Verification mode toggle: only one details panel should be visible at a time.
+function initVerificationModeToggle() {
+  const forms = document.querySelectorAll('[data-verification-mode-form]');
+  if (forms.length === 0) return;
+
+  forms.forEach((form) => {
+    if (form.dataset.verificationModeInitialized === 'true') return;
+    form.dataset.verificationModeInitialized = 'true';
+
+    const options = form.querySelectorAll('input[name="verification_mode"]');
+    const panels = Array.from(form.querySelectorAll('[data-verification-details-panel]'));
+    if (options.length === 0 || panels.length === 0) return;
+
+    const update = () => {
+      const selected = form.querySelector('input[name="verification_mode"]:checked');
+      const selectedMode = selected ? selected.value : null;
+
+      panels.forEach((panel) => {
+        const showPanel = panel.dataset.verificationDetailsPanel === selectedMode;
+        panel.hidden = !showPanel;
+        panel.setAttribute('aria-hidden', String(!showPanel));
+        panel.querySelectorAll('input').forEach((input) => {
+          input.disabled = !showPanel;
+        });
+      });
+    };
+
+    options.forEach((option) => option.addEventListener('change', update));
+    update();
+  });
+}
+
+function initEmailVerificationCodeInput() {
+  const forms = document.querySelectorAll('[data-verification-code-form]');
+  if (forms.length === 0) return;
+
+  forms.forEach((form) => {
+    if (form.dataset.verificationCodeInitialized === 'true') return;
+    form.dataset.verificationCodeInitialized = 'true';
+
+    const hidden = form.querySelector('[data-verification-code-hidden]');
+    const digits = Array.from(form.querySelectorAll('[data-verification-code-digit]'));
+    if (!hidden || digits.length === 0) return;
+
+    const syncHidden = () => {
+      hidden.value = digits.map((input) => (input.value || '').replace(/\D/g, '')).join('');
+    };
+
+    digits.forEach((input, index) => {
+      input.addEventListener('input', () => {
+        input.value = (input.value || '').replace(/\D/g, '').slice(0, 1);
+        syncHidden();
+        if (input.value && index < digits.length - 1) digits[index + 1].focus();
+      });
+
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Backspace' && !input.value && index > 0) {
+          digits[index - 1].focus();
+        }
+        if (event.key === 'ArrowLeft' && index > 0) digits[index - 1].focus();
+        if (event.key === 'ArrowRight' && index < digits.length - 1) digits[index + 1].focus();
+      });
+
+      input.addEventListener('paste', (event) => {
+        const pasted = (event.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, digits.length);
+        if (!pasted) return;
+        event.preventDefault();
+        digits.forEach((digitInput, digitIndex) => {
+          digitInput.value = pasted[digitIndex] || '';
+        });
+        syncHidden();
+        const nextIndex = Math.min(pasted.length, digits.length - 1);
+        digits[nextIndex].focus();
+      });
+    });
+
+    syncHidden();
   });
 }
 
@@ -214,6 +523,38 @@ function initTariffCalculator() {
   }
 }
 
+function initFoundationAlternativePicker() {
+  const forms = document.querySelectorAll('[data-foundation-alternative-picker]');
+  if (forms.length === 0) return;
+
+  forms.forEach((form) => {
+    if (form.dataset.foundationAlternativeInitialized === 'true') return;
+    form.dataset.foundationAlternativeInitialized = 'true';
+
+    const recommendedRadio = form.querySelector('input[data-foundation-alternative-recommended]');
+    const select = form.querySelector('select[data-foundation-alternative-select]');
+    if (!recommendedRadio || !select) return;
+
+    const recommendedCode = (recommendedRadio.value || '').toUpperCase();
+
+    const syncRecommendedRadio = () => {
+      const selectedCode = (select.value || '').toUpperCase();
+      const shouldCheckRecommended = selectedCode === '' || selectedCode === recommendedCode;
+      recommendedRadio.checked = shouldCheckRecommended;
+    };
+
+    select.addEventListener('change', syncRecommendedRadio);
+    select.addEventListener('input', syncRecommendedRadio);
+    recommendedRadio.addEventListener('change', () => {
+      if (!recommendedRadio.checked) return;
+      select.value = '';
+      syncRecommendedRadio();
+    });
+
+    syncRecommendedRadio();
+  });
+}
+
 function initTariffHelper() {
   const TARIFF_DATA = {
     'A-Level': { 'A*': 56, 'A': 48, 'B': 40, 'C': 32, 'D': 24, 'E': 16 },
@@ -241,15 +582,13 @@ function initTariffHelper() {
 
     const items = [];
 
-    const open = () => {
-      panel.hidden = false;
-      trigger.hidden = true;
+    const setExpanded = (expanded) => {
+      panel.hidden = !expanded;
+      trigger.setAttribute('aria-expanded', String(expanded));
     };
 
-    const close = () => {
-      panel.hidden = true;
-      trigger.hidden = false;
-    };
+    const close = () => setExpanded(false);
+    const toggle = () => setExpanded(panel.hidden);
 
     const populateGrades = () => {
       const type = typeSelect.value;
@@ -323,7 +662,7 @@ function initTariffHelper() {
       render();
     };
 
-    trigger.addEventListener('click', open);
+    trigger.addEventListener('click', toggle);
     closeBtn.addEventListener('click', close);
     typeSelect.addEventListener('change', () => {
       populateGrades();
@@ -340,6 +679,7 @@ function initTariffHelper() {
       render();
     });
 
+    setExpanded(false);
     populateGrades();
     updateAddState();
     render();

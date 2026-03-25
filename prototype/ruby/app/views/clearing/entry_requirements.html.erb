@@ -1,0 +1,126 @@
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--application journey-card--with-meta">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--application">
+        <% selected_level = session.dig(:form_data, :level).to_s.upcase %>
+        <% level_label =
+             case selected_level
+             when "UG" then "Undergraduate"
+             when "PG" then "Postgraduate"
+             else nil
+             end %>
+        <% course_context = @course_code.present? ? "#{@course&.name || session.dig(:form_data, :course_name)} (#{@course_code})" : (@course&.name || session.dig(:form_data, :course_name)) %>
+
+        <% if level_label.present? || course_context.present? || @tariff_points.present? %>
+          <p class="journey-meta-line">
+            <% if level_label.present? %><%= level_label %><% end %>
+            <% if (level_label.present? && course_context.present?) || ((level_label.present? || course_context.present?) && @tariff_points.present?) %>
+              <span class="journey-meta-line__sep" aria-hidden="true">›</span>
+            <% end %>
+            <% if course_context.present? %><%= course_context %><% end %>
+            <% if course_context.present? && @tariff_points.present? %>
+              <span class="journey-meta-line__sep" aria-hidden="true">›</span>
+            <% end %>
+            <% if @tariff_points.present? %><%= @tariff_points %> UCAS points<% end %>
+          </p>
+        <% end %>
+        <h1 class="journey-card__question">Tell us more about your qualifications</h1>
+        <p class="journey-card__lede journey-card__lede--application">
+          <strong>We just need to confirm a few additional qualification requirements for this course.</strong>
+        </p>
+        <p class="journey-card__lede journey-card__lede--application">
+          Please confirm that you have the following grades:
+        </p>
+
+        <%= form_with url: clearing_entry_requirements_path, method: :post, local: true, class: "journey-form" do %>
+          <% if @entry_requirements_error.present? %>
+            <p class="journey-card__error"><%= @entry_requirements_error %></p>
+          <% end %>
+
+          <div class="entry-requirements-stack">
+            <% if @course.gcse_requirements.present? %>
+              <div class="entry-requirements-panel">
+                <div class="entry-requirements-group">
+                  <p class="entry-requirements-heading"><strong><%= @course.parsed_gcse_requirements.join(" ") %></strong></p>
+
+                  <fieldset class="entry-requirements-confirmation">
+                    <legend class="visually-hidden">Do you meet the GCSE requirements?</legend>
+
+                    <label class="entry-requirements-option">
+                      <%= radio_button_tag :gcse_requirements_met, "true", @gcse_requirements_met == true %>
+                      <span>Yes</span>
+                    </label>
+
+                    <label class="entry-requirements-option">
+                      <%= radio_button_tag :gcse_requirements_met, "false", @gcse_requirements_met == false %>
+                      <span>No</span>
+                    </label>
+                  </fieldset>
+                </div>
+              </div>
+            <% end %>
+
+            <% if @other_entry_requirements[:items].present? %>
+              <div class="entry-requirements-panel">
+                <div class="entry-requirements-group">
+                  <p class="entry-requirements-heading">
+                    <strong>Additional course requirements</strong>
+                  </p>
+
+                  <% if @other_entry_requirements[:intro].present? %>
+                    <p class="entry-requirements-item">
+                      <%= @other_entry_requirements[:intro] %>
+                    </p>
+                  <% end %>
+
+                  <ul class="entry-requirements-list">
+                    <% @other_entry_requirements[:items].each do |item| %>
+                      <li><%= item %></li>
+                    <% end %>
+                  </ul>
+
+                  <fieldset class="entry-requirements-confirmation">
+                    <legend class="visually-hidden">Do you meet the other entry requirements?</legend>
+
+                    <label class="entry-requirements-option">
+                      <%= radio_button_tag :other_requirements_met, "true", @other_requirements_met == true %>
+                      <span>Yes</span>
+                    </label>
+
+                    <label class="entry-requirements-option">
+                      <%= radio_button_tag :other_requirements_met, "false", @other_requirements_met == false %>
+                      <span>No</span>
+                    </label>
+                  </fieldset>
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="journey-actions">
+            <%= link_to clearing_grade_input_path, class: "secondary-btn journey-back-btn" do %>
+              <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+              <span>Back</span>
+            <% end %>
+
+            <%= button_tag type: "submit", class: "primary-btn residency-next" do %>
+              <span>Next</span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
+</div>

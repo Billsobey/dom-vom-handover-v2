@@ -1,22 +1,41 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">Welcome to Plymouth Clearing</h2>
-  </div>
-  
-  <div class="content">
-    <h1 class="question">Where do you normally live?</h1>
-    
-    <div class="tile-container">
-      <%= button_to 'United Kingdom', 
-          clearing_triage_residency_path(residency: 'UK'),
-          class: 'tile',
-          method: :post %>
-      
-      <%= button_to 'International (Outside UK)', 
-          clearing_triage_residency_path(residency: 'INTL'),
-          class: 'tile',
-          method: :post %>
+<div class="residency-layout">
+  <section class="journey-card journey-card--opening">
+    <div class="journey-card__hero">
+      <div class="journey-card__hero-copy">
+        <p class="journey-card__hero-kicker">Clearing 2026</p>
+        <h2 class="journey-card__hero-title">Secure your place</h2>
+      </div>
+
+      <%= render "shared/journey_progress" %>
     </div>
-  </div>
+
+    <div class="journey-card__body">
+      <h1 class="journey-card__question">Where do you normally live?</h1>
+
+      <%= form_with url: clearing_triage_residency_path, method: :post, local: true, class: "residency-form" do |form| %>
+        <fieldset class="residency-options">
+          <legend class="visually-hidden">Residency location</legend>
+
+          <label class="residency-option">
+            <%= form.radio_button :residency, 'UK', required: true, class: "residency-option__input" %>
+            <span class="residency-option__control" aria-hidden="true"></span>
+            <span class="residency-option__label">Inside the UK</span>
+          </label>
+
+          <label class="residency-option">
+            <%= form.radio_button :residency, 'INTL', class: "residency-option__input" %>
+            <span class="residency-option__control" aria-hidden="true"></span>
+            <span class="residency-option__label">Outside the UK</span>
+          </label>
+        </fieldset>
+
+        <%= button_tag type: 'submit', class: 'primary-btn residency-next' do %>
+          <span>Next</span>
+          <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
 </div>

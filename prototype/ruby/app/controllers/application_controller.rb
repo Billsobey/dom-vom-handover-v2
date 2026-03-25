@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  http_basic_authenticate_with name: "digital@plymouth.ac.uk", password: ENV.fetch("PROTOTYPE_PASSWORD", "changeme")
+
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
   
@@ -17,6 +19,10 @@ class ApplicationController < ActionController::Base
 
     if session[:result].is_a?(Hash)
       session[:result] = deep_indifferent_hash(session[:result])
+    end
+
+    if session[:completed_enquiry].is_a?(Hash)
+      session[:completed_enquiry] = deep_indifferent_hash(session[:completed_enquiry])
     end
   end
 
@@ -57,6 +63,7 @@ class ApplicationController < ActionController::Base
     session[:clearing_step] = nil
     session[:form_data] = nil
     session[:result] = nil
+    session[:completed_enquiry] = nil
   end
 
   def clear_form_data

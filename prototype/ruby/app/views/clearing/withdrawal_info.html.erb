@@ -1,19 +1,22 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">Withdraw or Release</h2>
-  </div>
-  
-  <div class="content">
-    <h1 class="question">Manage your withdrawal via UCAS Hub.</h1>
-    
-    <p class="subtext">
-      You do not need to speak to us to withdraw. Please log into your UCAS Hub and select "I no longer wish to go to university" or "Decline my place".
-    </p>
-    
-    <div class="nav">
-      <%= link_to 'Back', clearing_triage_main_path, class: 'nav-btn' %>
-      <%= link_to 'Go to UCAS Hub', 'https://www.ucas.com/dashboard', target: '_blank', class: 'primary-btn' %>
-    </div>
-  </div>
-</div>
+<%= render "shared/journey_info_screen",
+  badge_label: "UCAS self-service",
+  badge_class: "journey-result__badge--muted",
+  question: "Manage your withdrawal via UCAS Hub.",
+  lead: "You do not need to speak to us to withdraw. The quickest route is to complete the change directly in UCAS Hub.",
+  sections: [
+    {
+      label: "What to do next",
+      content_html: "Sign in to <strong>UCAS Hub</strong> and select either <strong>Decline my place</strong> or <strong>I no longer wish to go to university</strong>.".html_safe
+    }
+  ],
+  note_cards: [
+    {
+      type: "journey-note-card--info",
+      title: "Fastest option",
+      copy_html: "Using UCAS Hub avoids a phone queue and updates the withdrawal directly with the admissions record.".html_safe
+    }
+  ],
+  back_path: clearing_triage_main_path,
+  primary_label: "Go to UCAS Hub",
+  primary_url: "https://www.ucas.com/dashboard",
+  primary_link_options: { target: "_blank", rel: "noopener noreferrer" } %>

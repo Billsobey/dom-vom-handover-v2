@@ -1,23 +1,12 @@
-<%# 
-  Result View - Displays the outcome of eligibility checking
-  Shows the offer card with appropriate call-to-action
-%>
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <div class="journey-result-stage journey-result-stage--offer">
+      <%= render "shared/offer_card",
+          course_name: @result[:course_name],
+          course_code: @result[:course_code],
+          contact_email: @contact_email %>
+    </div>
+  </div>
 
-<%= render 'shared/vom_script' if vom_mode? %>
-
-<%= render 'shared/offer_card',
-    status: @result[:outcome],
-    course_name: @result[:course_name],
-    course_code: @result[:course_code],
-    gcse_requirements: @result[:gcse_requirements],
-    cross_sell_options: @result[:cross_sell_options],
-    up_sell_course: @result[:upsell_course],
-    message: @result[:message] %>
-
-<div style="text-align: center; margin-top: 20px;">
-  <% if ['VERBAL_OFFER_MADE', 'DIGITAL_OFFER', 'INTERVIEW_NEEDED', 'PORTFOLIO_NEEDED'].include?(@result[:outcome]) %>
-    <%= link_to 'Continue', clearing_ucas_lookup_path, class: 'primary-btn' %>
-  <% else %>
-    <%= link_to 'Start Over', clearing_start_path, class: 'nav-btn' %>
-  <% end %>
+  <%= render "shared/call_script_panel" if vom_mode? %>
 </div>

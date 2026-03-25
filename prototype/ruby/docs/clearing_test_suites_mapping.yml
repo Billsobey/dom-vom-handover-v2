@@ -139,7 +139,9 @@ items:
   CH-OUT-12:
     status: covered
     evidence:
-      - app/services/offer_calculator_service.rb
+      - app/controllers/clearing_controller.rb
+      - app/services/salesforce_service.rb
+      - app/views/clearing/entry_requirements.html.erb
       - app/views/shared/_offer_card.html.erb
   CH-OUT-13:
     status: covered
@@ -158,9 +160,14 @@ items:
       - app/services/offer_calculator_service.rb
       - app/views/shared/_offer_card.html.erb
   CH-OUT-16:
-    status: missing
+    status: partial
+    evidence:
+      - app/controllers/clearing_controller.rb
+      - app/views/clearing/entry_requirements.html.erb
+      - app/views/shared/_offer_card.html.erb
+      - app/helpers/vom_script_helper.rb
     gaps:
-      - "Offer conditions are not modelled/captured; only generic compliance messaging exists."
+      - "Interview/portfolio conditions are communicated, but Salesforce VOM-specific capture/tick semantics are not modelled."
   CH-OUT-17:
     status: covered
     evidence:
@@ -200,6 +207,7 @@ items:
   CH-OUT-23:
     status: covered
     evidence:
+      - app/views/clearing/entry_requirements.html.erb
       - app/views/shared/_offer_card.html.erb
   CH-OUT-24:
     status: partial
@@ -243,4 +251,3 @@ items:
       - app/helpers/vom_script_helper.rb
     gaps:
       - "Placeholder injection exists; no Handlebars-style conditionals evaluation."
-

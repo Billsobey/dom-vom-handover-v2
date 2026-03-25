@@ -31,6 +31,7 @@ class OfferCalculatorService
 
       # Find full course matching base name
       full_course = Course.where(is_foundation: false)
+                          .where(open: true)
                           .where("LOWER(name) LIKE ?", "%#{base_name.downcase}%")
                           .where("tariff_points <= ?", student_tariff)
                           .where.not(tariff_points: nil)
@@ -82,23 +83,13 @@ class OfferCalculatorService
       gap = required_tariff - student_tariff
       cross_sell = parse_cross_sell_options(course)
 
-      # Near miss (within 8 points) - non-verbal offer
-      if gap <= 8
-        {
-          outcome: 'NON_VERBAL_OFFER',
-          reason: 'Near miss. Referred to Admissions Tutor.',
-          tariff_gap: gap,
-          cross_sell_options: cross_sell
-        }
-      else
-        # CH-OUT-24: Cross-sell for rejection
-        {
-          outcome: 'REJECT',
-          reason: 'Tariff not met.',
-          tariff_gap: gap,
-          cross_sell_options: cross_sell
-        }
-      end
+      # CH-OUT-24: Cross-sell for rejection
+      {
+        outcome: 'REJECT',
+        reason: 'Tariff not met.',
+        tariff_gap: gap,
+        cross_sell_options: cross_sell
+      }
     end
 
     def refer_to_admissions

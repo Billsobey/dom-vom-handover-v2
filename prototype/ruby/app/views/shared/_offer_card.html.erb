@@ -1,213 +1,61 @@
-<%# 
-  Offer Card Component
-  Displays the result of eligibility checking
-  
-  Parameters:
-    - status: Outcome status (VERBAL_OFFER_MADE, DIGITAL_OFFER, INTERVIEW_NEEDED, etc.)
-    - course_name: Full course name
-    - course_code: Course code
-    - gcse_requirements: GCSE requirements text (optional)
-    - cross_sell_options: Array of alternative courses (optional)
-    - up_sell_course: Hash with name, code, tariff_points (optional)
-    - message: Custom message (optional)
+<%
+  display_course_name = course_name.presence || "this course"
+  offer_contact_email = local_assigns[:contact_email].presence
 %>
 
-<% 
-  is_offer = ['VERBAL_OFFER_MADE', 'DIGITAL_OFFER'].include?(status)
-  is_interview = ['INTERVIEW_NEEDED', 'INTERVIEW_REQUIRED'].include?(status)
-  is_borderline = ['NON_VERBAL_OFFER', 'REFERENCE_HOLD'].include?(status)
-  is_portfolio = status == 'PORTFOLIO_NEEDED'
-  is_refer = status == 'REFER_ADMISSIONS'
-  is_course_closed = status == 'COURSE_CLOSED'
-  is_upsell = status == 'UPSELL_OPPORTUNITY'
-  is_reject = status == 'REJECT'
-  
-  hero_title = case
-    when is_offer then 'Great news!'
-    when is_upsell then 'Even better news!'
-    when is_course_closed then 'Course update'
-    else 'Update on your enquiry'
-  end
-%>
+<section class="journey-card journey-card--status journey-card--result">
+  <div class="journey-card__hero">
+    <div class="journey-card__hero-copy">
+      <p class="journey-card__hero-kicker">Clearing 2026</p>
+      <h2 class="journey-card__hero-title">Secure your place</h2>
+    </div>
 
-<div class="card offer-card">
-  <div class="hero">
-    <h2 class="hero-title"><%= hero_title %></h2>
+    <%= render "shared/journey_progress" %>
   </div>
 
-  <div class="content">
-    <%# Digital Offer %>
-    <% if is_offer %>
-      <h3 class="headline">
-        You have been made a <strong>Digital Offer</strong> for <strong><%= course_name %></strong>.
-      </h3>
-      <p class="subtext">
-        Please log in to your UCAS Hub to add this choice.
-        <br><strong>Institution:</strong> P60
-        <br><strong>Course:</strong> <%= course_code %>
-      </p>
-      
-      <% if gcse_requirements.present? %>
-        <div class="info-box">
-          <p><strong>GCSE requirements:</strong> <%= gcse_requirements %></p>
+  <div class="journey-card__body journey-card__body--result">
+    <div class="journey-result journey-result--offer journey-result--offer-card">
+      <div class="journey-offer-highlight journey-offer-highlight--result">
+        <h1 class="journey-card__question journey-card__question--result journey-card__question--offer">Congratulations! You have received a digital offer</h1>
+        <div class="journey-offer-summary">
+          <p class="journey-offer-summary__line">
+            <span class="journey-offer-summary__label">Course:</span>
+            <strong><%= display_course_name %><% if course_code.present? %> (<%= course_code %>)<% end %></strong>
+          </p>
+          <p class="journey-offer-summary__line">
+            <span class="journey-offer-summary__label">Course code:</span>
+            <strong><%= course_code.presence || "TBC" %></strong>
+          </p>
+          <p class="journey-offer-summary__line">
+            <span class="journey-offer-summary__label">Institution code:</span>
+            <strong>P60</strong>
+          </p>
         </div>
+      </div>
+
+      <p class="journey-offer-confirmation journey-offer-confirmation--result">
+        <% if offer_contact_email.present? %>
+          We&apos;ve sent confirmation of this offer to:
+          <strong><%= offer_contact_email %></strong>
+        <% else %>
+          We&apos;ll send confirmation as soon as the student details are captured.
+        <% end %>
+      </p>
+
+      <h2 class="journey-offer-highlight__title journey-offer-highlight__title--result">Accept your offer</h2>
+      <p class="journey-offer-copy">
+        Add University of Plymouth as your Clearing choice in
+        <a href="https://www.ucas.com/dashboard" target="_blank" rel="noopener noreferrer" class="journey-inline-link">UCAS Hub</a>
+        as soon as possible. We can only confirm your place once your application has been received through UCAS.
+      </p>
+
+      <%= link_to "https://www.ucas.com/dashboard",
+          target: "_blank",
+          rel: "noopener noreferrer",
+          class: "primary-btn residency-next journey-offer-cta" do %>
+        <span>Accept your offer</span>
+        <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
       <% end %>
-      
-      <div class="compliance-box">
-        <p class="compliance-text">
-          <strong>Important:</strong> Courses can become full very quickly in Clearing and, in fairness to others, we cannot give you a formal decision until we have received your application from UCAS. In Clearing you can only apply for one course at a time via UCAS. Without the UCAS application, your application to the University of Plymouth will not progress beyond this point.
-        </p>
-      </div>
-      
-      <div class="actions">
-        <%= link_to 'Go to UCAS Hub', 'https://www.ucas.com/dashboard', target: '_blank', class: 'primary-btn' %>
-      </div>
-    <% end %>
-
-    <%# Interview Required %>
-    <% if is_interview %>
-      <h3 class="headline">
-        You meet our academic criteria for <strong><%= course_name %></strong>.
-        The next step is a short interview.
-      </h3>
-      <p class="subtext">
-        Health courses require a professional values interview. We will contact you shortly to arrange this.
-      </p>
-      
-      <% if gcse_requirements.present? %>
-        <div class="info-box">
-          <p><strong>GCSE requirements:</strong> <%= gcse_requirements %></p>
-        </div>
-      <% end %>
-      
-      <div class="actions">
-        <%= button_tag 'Wait for Contact', class: 'primary-btn', disabled: true %>
-      </div>
-    <% end %>
-
-    <%# Portfolio Needed %>
-    <% if is_portfolio %>
-      <h3 class="headline">
-        Your qualifications look promising for <strong><%= course_name %></strong>.
-      </h3>
-      <p class="subtext">
-        This course requires a portfolio review. Please prepare your portfolio and we will be in touch to arrange submission.
-      </p>
-      
-      <% if gcse_requirements.present? %>
-        <div class="info-box">
-          <p><strong>GCSE requirements:</strong> <%= gcse_requirements %></p>
-        </div>
-      <% end %>
-      
-      <div class="actions">
-        <%= link_to 'Portfolio Guidelines', '#', class: 'primary-btn' %>
-      </div>
-    <% end %>
-
-    <%# Borderline / Near Miss %>
-    <% if is_borderline %>
-      <h3 class="headline">
-        We need to review your application further.
-      </h3>
-      <p class="subtext">
-        Your qualifications are very close to our requirements. An Admissions Tutor will review your details and contact you.
-      </p>
-      
-      <div class="actions">
-        <%= link_to 'Request Callback', '#', class: 'primary-btn' %>
-      </div>
-    <% end %>
-
-    <%# Refer to Admissions %>
-    <% if is_refer %>
-      <h3 class="headline">
-        Your enquiry needs specialist review.
-      </h3>
-      <p class="subtext">
-        <%= message.presence || 'Our Admissions team will review your application and contact you directly.' %>
-      </p>
-      
-      <div class="actions">
-        <%= link_to 'Contact Admissions', 'tel:+441752585858', class: 'primary-btn' %>
-      </div>
-    <% end %>
-
-    <%# Course Closed %>
-    <% if is_course_closed %>
-      <h3 class="headline">
-        Unfortunately, <strong><%= course_name %></strong> is now full for this year.
-      </h3>
-      <p class="subtext">
-        However, we have similar courses that may interest you:
-      </p>
-      
-      <% if cross_sell_options.present? %>
-        <div class="alternatives-list">
-          <% cross_sell_options.each do |course| %>
-            <div class="alternative-item">
-              <strong><%= course[:name] %></strong>
-              <% if course[:code].present? %>
-                <span> (<%= course[:code] %>)</span>
-              <% end %>
-              <% if course[:tariff_points].present? %>
-                <span> - <%= course[:tariff_points] %> pts</span>
-              <% end %>
-            </div>
-          <% end %>
-        </div>
-      <% end %>
-      
-      <div class="actions">
-        <%= link_to 'Explore Alternatives', clearing_course_select_path, class: 'primary-btn' %>
-      </div>
-    <% end %>
-
-    <%# Up-sell Opportunity %>
-    <% if is_upsell && up_sell_course.present? %>
-      <h3 class="headline">
-        Your qualifications exceed the requirements for the foundation year.
-      </h3>
-      <p class="subtext">
-        You may be eligible for direct entry to <strong><%= up_sell_course[:name] %></strong> instead.
-      </p>
-      
-      <div class="info-box">
-        <p><strong>Direct entry course:</strong> <%= up_sell_course[:name] %> (<%= up_sell_course[:code] %>)</p>
-        <p><strong>Entry requirement:</strong> <%= up_sell_course[:tariff_points] %> points</p>
-      </div>
-      
-      <div class="actions">
-        <%= link_to 'Apply for Direct Entry', '#', class: 'primary-btn' %>
-        <%= link_to 'Keep Foundation Year', '#', class: 'secondary-btn' %>
-      </div>
-    <% end %>
-
-    <%# Rejection %>
-    <% if is_reject %>
-      <h3 class="headline">
-        Unfortunately, we cannot make you an offer for <%= course_name %> at this time.
-      </h3>
-      <p class="subtext">
-        However, we may have other courses that suit your profile.
-      </p>
-      
-      <% if cross_sell_options.present? %>
-        <div class="alternatives-list">
-          <% cross_sell_options.each do |course| %>
-            <div class="alternative-item">
-              <strong><%= course[:name] %></strong>
-              <% if course[:code].present? %>
-                <span> (<%= course[:code] %>)</span>
-              <% end %>
-            </div>
-          <% end %>
-        </div>
-      <% end %>
-      
-      <div class="actions">
-        <%= link_to 'See Foundation Options', clearing_course_select_path, class: 'primary-btn' %>
-      </div>
-    <% end %>
+    </div>
   </div>
-</div>
+</section>

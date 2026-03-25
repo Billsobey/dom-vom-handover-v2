@@ -1,32 +1,25 @@
-# Immediate Next Technical Spike
+# Immediate Next Technical Spike (Post v2 Handover)
 
-Title: Hosting + Salesforce governance validation for DOM/VOM write path
+Title: Close remaining partial/missing acceptance IDs before production ingestion
 
-## Goal
+## Spike Goals
 
-Prove the minimum production-safe integration path for 2026 implementation start.
+1. Implement accommodation callback capture and persistence (`CH-UT-12`, `CH-OUT-19`).
+2. Add explicit `academic_call_required` branch in outcome and VOM script (`CH-OUT-18`).
+3. Strengthen Salesforce write-path semantics for enquiry update-vs-create behavior (`CH-OUT-20`).
+4. Add mapping coverage for `CH-REQ-*` and `CH-REV-*` IDs so reporting includes full suite.
 
-## Scope
+## Proposed Inputs
 
-1. Validate target hosting/deployment path for implementation code.
-2. Confirm Salesforce write-back contract (required fields, status model, dedupe rules, audit metadata).
-3. Confirm failure-mode behavior (retry, manual fallback, operator visibility).
-
-## Inputs
-
-- `docs/integration-options.md`
-- `docs/decision-log.md`
-- `prototype/ruby/`
-- `prototype/typescript/`
+- `docs/requirements/Clearing_Test_Suites.md`
+- `docs/requirements/clearing_test_suites_mapping.yml`
+- `prototype/ruby/test/integration/*`
+- `prototype/ruby/app/services/salesforce_service.rb`
+- `prototype/ruby/app/controllers/clearing_controller.rb`
 
 ## Deliverables
 
-1. One-page integration contract v1 (field list + source of truth + owner).
-2. One sequence diagram for read/write lifecycle.
-3. Go/no-go recommendation for Option B baseline.
-
-## Exit criteria
-
-1. Tom can begin implementation with agreed contract assumptions.
-2. Governance blockers are explicitly tracked with owners and dates.
-3. Fallback trigger is documented and approved.
+- Updated mapping with resolved gaps.
+- Green tests for new/changed behavior.
+- Updated Rails coverage report.
+- Pull request notes mapping changed code to requirement IDs.

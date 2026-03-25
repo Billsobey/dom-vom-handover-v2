@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Plymouth Clearing 2026" %></title>
+    <title>
+      <%= if params[:figma_layer_names].to_s == "screen_id" && dom_screen_id.present?
+            dom_screen_id
+          else
+            content_for(:title) || "Plymouth Clearing 2026"
+          end %>
+    </title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Plymouth Clearing">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <meta name="robots" content="noindex, nofollow">
 
     <%= yield :head %>
 
@@ -26,12 +33,25 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%# Main application stylesheet %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   </head>
 
-  <body class="<%= 'vom-mode' if vom_mode? %>">
+  <body class="<%= [
+    "page-#{controller_name.dasherize}-#{action_name.dasherize}",
+    ('vom-mode' if vom_mode?),
+    ('dom-mode' if dom_mode?),
+    ('has-screen-id' if dom_screen_id.present?),
+    ('has-vom-screen-id' if vom_mode? && vom_screen_id.present?)
+  ].compact.join(' ') %>"
+  data-dom-screen-id="<%= dom_screen_id if dom_screen_id.present? %>"
+  data-vom-screen-id="<%= vom_screen_id if vom_mode? && vom_screen_id.present? %>"
+  style="<%= [
+    ("--dom-screen-id:'#{dom_screen_id}';" if dom_screen_id.present?),
+    ("--vom-screen-id:'#{vom_screen_id}';" if vom_mode? && vom_screen_id.present?)
+  ].compact.join(' ') %>">
     <%= render 'shared/header' %>
     
     <main class="app-container">

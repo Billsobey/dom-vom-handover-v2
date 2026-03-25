@@ -80,6 +80,18 @@ app/views/
 - **Nav**: White background, blue border, 30px border-radius
 - All buttons are pill-shaped for modern UX
 
+#### Figma CTA Icon Guardrail
+- For Figma handoff/info screens, keep button geometry on app-wide classes (`primary-btn residency-next`) and do not introduce one-off button sizing or radius overrides.
+- Implement the leading phone glyph as an image asset with fixed icon constraints (`20x20`, non-shrinking) so text alignment remains stable and does not wrap unexpectedly.
+- Prefer a reusable icon class (`.handoff-cta-icon`) across these screens rather than per-screen button CSS.
+
+#### Figma Outcome Screen Guardrail
+- Outcome page variants are state-driven; apply Figma updates by mapping each node to an existing `@outcome_state` branch first, then update copy/styles in shared outcome components.
+- Keep outcome screen IDs in `ClearingOutcomeMapper::STATE_CONFIG` aligned to current Figma naming, including cross-sell variants:
+  - `not_eligible_related_foundation` -> `SCR.CLR.OUTCOME.NOT_ELIGIBLE_CROSSSELL_A`
+  - `not_eligible_alternative_foundation` -> `SCR.CLR.OUTCOME.NOT_ELIGIBLE_CROSSSELL_B`
+- Do not change progress bar markup or behavior on outcome screens; use existing `shared/journey_progress` and app-wide progress CSS.
+
 #### Form Inputs
 - **Big Input**: 24px font-size, 15px padding, 1px black border
 - **Dropdown**: 16px font-size, 15px padding, 1px black border

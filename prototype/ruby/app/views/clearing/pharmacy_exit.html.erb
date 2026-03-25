@@ -1,19 +1,21 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">Pharmacy Applicants</h2>
-  </div>
-  
-  <div class="content">
-    <h1 class="question">Please contact University of Bath.</h1>
-    
-    <p class="subtext">
-      We do not process Pharmacy applications directly. They are handled by our partner, the University of Bath.
-    </p>
-    
-    <div class="nav">
-      <%= link_to 'Back', clearing_course_select_path, class: 'nav-btn' %>
-      <%= link_to 'Visit Bath Website', 'https://www.bath.ac.uk/', target: '_blank', class: 'primary-btn' %>
-    </div>
-  </div>
-</div>
+<%= render "shared/journey_info_screen",
+  badge_label: "Partner route",
+  badge_class: "journey-result__badge--info",
+  question: "Please contact the University of Bath.",
+  lead: "Pharmacy applications are handled by our partner institution rather than through this Clearing journey.",
+  sections: [
+    {
+      label: "What to do next",
+      content_html: "For MPharm enquiries, contact the <strong>University of Bath</strong> directly:<br><strong>Course enquiries:</strong> +44 (0)1225 386106<br><strong>Undergraduate Selection:</strong> +44 (0)1225 383019<br><strong>Email:</strong> admissions@bath.ac.uk".html_safe
+    }
+  ],
+  note_cards: [
+    {
+      type: "journey-note-card--info",
+      title: "Partner handling",
+      copy_html: "These Pharmacy applications are handled by our partner institution, so contact details above should be used for direct support.".html_safe
+    }
+  ],
+  back_path: clearing_course_select_path,
+  primary_label: "Call Bath Course Enquiries",
+  primary_url: "tel:+441225386106" %>

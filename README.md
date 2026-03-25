@@ -1,50 +1,96 @@
-# DOM/VOM Implementation Handover (v1)
+# DOM/VOM Implementation Handover (v2 - Rails Aligned)
 
-This repository is the handover package for Tom to start production implementation of DOM/VOM without re-discovery.
+This project hub is a production-handover pack for engineering teams implementing DOM/VOM from the latest Rails baseline.
+
+## Status
+
+| Phase | Started | Target | Notes |
+|-------|---------|--------|-------|
+| Discovery | 2026-02-10 | 2026-02-28 | Legacy script and integration context collated |
+| Implementation baseline refresh | 2026-03-25 | 2026-03-25 | `prototype/ruby` refreshed from latest `uop-dom-2026` |
+| Handover packaging | 2026-03-25 | 2026-03-26 | Requirements expanded for acceptance and zip delivery |
 
 ## Start Here
 
-1. Review full-form implementation context in `docs/decision-context/`.
-2. Review requirements and test coverage in `docs/requirements/`.
-3. Review meeting summaries in `docs/meeting-context/`.
-4. Review data model and API specs in `docs/decision-context/`.
-5. Review source reference imports in `docs/reference-imports/`.
-6. Review flow diagrams in `docs/diagrams/`.
-7. Inspect prototype code snapshots:
-- Ruby: `prototype/ruby/`
-- TypeScript: `prototype/typescript/`
-8. Review the authored handover notes:
+1. Requirements and acceptance baseline:
+- `docs/requirements/Clearing_Test_Suites.md`
+- `docs/requirements/clearing_test_suites_mapping.yml`
+- `docs/requirements/Clearing_Test_Suites_Rails_Report_2026-03-25.md`
+
+2. Latest Rails implementation snapshot:
+- `prototype/ruby/`
+- `prototype/ruby/README.md`
+- `docs/runbook_local_setup.md`
+
+3. Flow diagrams and journey references:
+- `docs/diagrams/app_flow_diagram.md`
+- `docs/diagrams/user_journey_diagram.md`
+- `prototype/ruby/VIEWS_README.md`
+
+4. Integration and decision context:
+- `docs/decision-context/`
 - `docs/decision-log.md`
 - `docs/integration-options.md`
-- `docs/next-spike.md`
-9. Use the implementation runbook:
-- `docs/TOM_QUICKSTART.md`
 
 ## Repository Scope
 
-- Prototype snapshots from existing internal workspaces.
-- Decision context to move from prototype to implementation.
-- Requirements and test-suite mapping relevant to Clearing 2026.
+- Stable handover documentation for DOM/VOM behavior, gaps, and acceptance criteria.
+- Rails app snapshot aligned to current implementation (`uop-dom-2026`) for engineering ingestion.
+- Reference imports preserved for auditability and script lineage.
 
-This is intentionally a handover pack, not a production-ready deployment repository.
+## What Changed in v2
+
+- `Clearing_Test_Suites.md` expanded significantly with new IDs while preserving existing ID continuity.
+- Requirements now include modern Rails branches (entry requirements gate, no-vacancies, foundation routes, verification modes, multi-application status logic).
+- `prototype/ruby` is now a current app snapshot rather than a narrow partial export.
+- Packaging automation added for reproducible zip delivery.
+
+## Packaging for Developers
+
+Run from `Projects/dom-vom-handover`:
+
+```bash
+./scripts/build_handover_zip.sh
+```
+
+This writes a timestamped archive to:
+
+```text
+Projects/dom-vom-handover/release/
+```
+
+## Running Locally (Zip Consumer)
+
+After unzip:
+
+```bash
+./scripts/bootstrap_ruby_local.sh
+cd prototype/ruby && bin/dev -b 127.0.0.1 -p 3000
+```
+
+Full setup and acceptance references:
+- `docs/runbook_local_setup.md`
+
+## Package Validation
+
+Run this after unzip or before publishing a new zip:
+
+```bash
+./scripts/validate_handover_package.sh
+```
+
+## Recommended Git Flow
+
+```bash
+git add Projects/dom-vom-handover
+git commit -m "DOM/VOM handover v2: rails snapshot + expanded test suites"
+git push
+```
 
 ## Source Provenance
 
-Artifacts were curated from:
+Primary upstreams used in this hub:
 - `uop-dom-2026`
-- `Projects/Digital Offer Making/prototypes/app`
 - `Projects/Digital Offer Making/docs`
-- Daily tracker notes for 2026-02-10 and 2026-02-12
-
-## Recommended Branching
-
-- Keep `main` stable and review-only.
-- Use `handover/dom-vom-v1` for the first ingestion PR.
-- Follow-up improvements from Bill should be incremental PRs, not bulk re-syncs.
-
-## Deliverable Intent
-
-This pack supports:
-- immediate engineering pickup by Tom,
-- governance discussion with Rupert/Jason/Clare,
-- a controlled path into production implementation.
+- `Projects/Digital Offer Making/prototypes/app`
+- `Daily tracker` decision/support documents

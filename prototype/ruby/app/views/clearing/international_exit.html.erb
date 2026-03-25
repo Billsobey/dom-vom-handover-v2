@@ -1,19 +1,39 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">International Applicants</h2>
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--application journey-card--international-exit">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--application journey-card__body--international-exit">
+        <h1 class="journey-card__question">Get international support</h1>
+
+        <p class="journey-card__lede journey-card__lede--application">
+          As you are applying as an international student, please contact our
+          <strong>International Admissions team on <a href="tel:+441752585858" class="journey-inline-link">+44 1752 585858</a></strong>.
+          They can help you with the next steps for your application.
+        </p>
+
+        <p class="journey-card__lede journey-card__lede--application">
+          You can also find more information about how
+          <a href="https://www.plymouth.ac.uk/international/apply" target="_blank" rel="noopener noreferrer" class="journey-inline-link"><strong>international students can apply for a course</strong></a>
+          at Plymouth on our website.
+        </p>
+
+        <div class="journey-actions journey-actions--international-exit">
+          <%= link_to "tel:+441752585858", class: "primary-btn residency-next", aria: { label: "Contact International Admissions by phone" } do %>
+            <%= image_tag "https://www.figma.com/api/mcp/asset/caa6066d-4ead-4940-97e4-23e5a9557d58", alt: "", class: "handoff-cta-icon", aria: { hidden: true } %>
+            <span>Contact International Admissions</span>
+          <% end %>
+        </div>
+      </div>
+    </section>
   </div>
-  
-  <div class="content">
-    <h1 class="question">Please contact our International Admissions team.</h1>
-    
-    <p class="subtext">
-      We cannot process international clearing applications online. Please call us directly.
-    </p>
-    
-    <div class="nav">
-      <%= link_to 'Back', clearing_start_path, class: 'nav-btn' %>
-      <%= link_to 'Call +44 1752 585858', 'tel:+441752585858', class: 'primary-btn' %>
-    </div>
-  </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
 </div>

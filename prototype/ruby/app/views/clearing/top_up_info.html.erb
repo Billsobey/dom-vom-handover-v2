@@ -1,0 +1,40 @@
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--application journey-card--international-exit">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--application journey-card__body--international-exit">
+        <h1 class="journey-card__question">Top-up courses at Plymouth</h1>
+
+        <p class="journey-card__lede journey-card__lede--application">
+          If you already hold a relevant Level 5 qualification, such as a foundation degree or HND, you may be able to apply for a top-up degree to progress to a full honours degree.
+        </p>
+
+        <p class="journey-card__lede journey-card__lede--application">
+          Because top-up entry is course-specific, we cannot assess it through this form. Admissions will need to review your previous qualification, subject match and overall profile before confirming eligibility.
+        </p>
+
+        <p class="journey-card__lede journey-card__lede--application">
+          To discuss current top-up options and the most suitable route for you, please contact
+          <strong> Admissions on <a href="tel:+441752585858" class="journey-inline-link">+44 (0)1752 585858</a></strong>.
+        </p>
+
+        <div class="journey-actions journey-actions--international-exit">
+          <%= link_to "tel:+441752585858", class: "primary-btn residency-next", aria: { label: "Contact Admissions by phone" } do %>
+            <%= image_tag "https://www.figma.com/api/mcp/asset/3808ecbc-7f6c-4d2b-96c6-f82099578cb9", alt: "", class: "handoff-cta-icon", aria: { hidden: true } %>
+            <span>Contact Admissions</span>
+          <% end %>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
+</div>

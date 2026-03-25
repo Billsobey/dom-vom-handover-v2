@@ -7,6 +7,7 @@ class Api::DecisionsController < ApplicationController
     # Calculate eligibility based on student data
     course_code = decision_params[:course_code]
     tariff_points = decision_params[:tariff_points].to_i
+    additional_requirements_met = parse_additional_requirements_met(decision_params[:additional_requirements_met])
     
     # Validate inputs
     if course_code.blank?
@@ -20,7 +21,11 @@ class Api::DecisionsController < ApplicationController
     end
     
     # Call SalesforceService to make decision
-    result = SalesforceService.make_decision(course_code, tariff_points)
+    result = SalesforceService.make_decision(
+      course_code,
+      tariff_points,
+      additional_requirements_met: additional_requirements_met
+    )
     
     # Log decision
     log_decision(result, tariff_points)
@@ -43,7 +48,17 @@ class Api::DecisionsController < ApplicationController
   end
   
   def decision_params
-    params.permit(:course_code, :tariff_points, :level, :residency)
+    params.permit(:course_code, :tariff_points, :level, :residency, :additional_requirements_met)
+  end
+
+  def parse_additional_requirements_met(value)
+    return nil if value.nil?
+    if value.is_a?(String)
+      value = value.strip
+      return nil if value.empty?
+    end
+
+    ActiveModel::Type::Boolean.new.cast(value)
   end
 
   def log_decision(result, tariff_points)
@@ -68,6 +83,7 @@ class Api::DecisionsController < ApplicationController
       course_name: result[:course_name],
       is_open: result[:is_open],
       gcse_requirements: result[:gcse_requirements],
+      entry_requirements: result[:entry_requirements],
       script_type: result[:script_type],
       route_type: result[:route_type],
       academic_call_required: result[:academic_call_required],
@@ -82,8 +98,10 @@ class Api::DecisionsController < ApplicationController
     case outcome
     when 'VERBAL_OFFER_MADE', 'DIGITAL_OFFER', 'INTERVIEW_NEEDED', 'PORTFOLIO_NEEDED'
       'ucas_lookup'
-    when 'REJECT', 'COURSE_CLOSED', 'NON_VERBAL_OFFER'
+    when 'REJECT', 'COURSE_CLOSED'
       'explore_alternatives'
+    when 'NON_VERBAL_OFFER', 'REFER_ADMISSIONS'
+      'refer_admissions'
     else
       'refer_admissions'
     end

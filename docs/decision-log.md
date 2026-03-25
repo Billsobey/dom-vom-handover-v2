@@ -1,41 +1,41 @@
-# Decision Log (Handover v1)
+# Decision Log (Handover v2)
 
-Date: 2026-02-12  
+Date: 2026-03-25  
 Owner: Bill Sobey  
-Audience: Tom, Rupert, Jason, Clare, TIS stakeholders
+Audience: DOM/VOM engineering, admissions stakeholders, integration owners
 
-## Decision 1: 2026 implementation path
+## Decision 1: Rails baseline source for handover package
 
-- Decision: Use Hybrid model (Option B) as primary path.
-- Why: Balances delivery speed, governance, and operational reliability.
-- Status: Proposed for immediate implementation planning.
+- Decision: Use latest `uop-dom-2026` as the code baseline for `prototype/ruby`.
+- Why: Existing handover snapshot had diverged from current implementation behavior and tests.
+- Status: Applied.
 
-## Decision 2: Runtime authority for eligibility logic
+## Decision 2: Requirements ID continuity policy
 
-- Decision: Keep eligibility and tariff logic data-driven and externally governed, then project required outputs into CRM.
-- Why: Avoids duplicating rule logic in multiple systems during time-constrained Clearing delivery.
-- Status: Proposed.
+- Decision: Preserve existing requirement IDs (`CH-UT-*`, `CH-OUT-*`, `CH-REQ-*`, `CH-REV-*`) and extend numbering for new coverage.
+- Why: Keeps historical mapping/reporting stable while enabling substantial new requirement coverage.
+- Status: Applied.
 
-## Decision 3: Fallback posture for Clearing week
+## Decision 3: Handover packaging model
 
-- Decision: Keep an explicit fallback mode that can run with controlled dataset input if upstream integration is delayed.
-- Why: Integration timing risk remains material for 2026.
-- Status: Required guardrail.
+- Decision: Ship a reproducible zip artefact from this project hub using a script, not a manual ad-hoc export.
+- Why: Ensures consistent intake for external dev teams and repeatability across updates.
+- Status: Applied.
 
-## Known blockers
+## Decision 4: Coverage visibility model
 
-1. Final system-of-record confirmation for tariff/eligibility fields.
-2. Salesforce governance boundaries for write-back and reporting fields.
-3. Hosting and integration ownership across TIS/SRS/Web/CRM.
-4. Deployment and rollback approvals for peak period.
+- Decision: Keep explicit covered/partial/missing mapping for `CH-UT` and `CH-OUT`, and maintain expanded `CH-REQ`/`CH-REV` requirements in the suite doc.
+- Why: Separates implementation-state reporting from broader acceptance and governance requirements.
+- Status: Applied.
+
+## Open blockers
+
+1. Dedicated accommodation callback persistence flow remains unresolved (`CH-UT-12`, `CH-OUT-19`).
+2. `academic_call_required` flag not yet represented as explicit user-flow branch (`CH-OUT-18`).
+3. Operational Salesforce write-path semantics still partial (`CH-OUT-20`).
 
 ## Assumptions
 
-1. "Do nothing" is not acceptable for 2026 operational readiness.
-2. Tom needs implementation-ready assets now, not further prototype refinement.
-3. Both Ruby and TypeScript prototypes are reference implementations, not production code.
-
-## Review checkpoint
-
-- Target: Confirm owner and timeline with Rupert/Jason/Clare channel by Friday.
-- Output required: Named next spike owner and date for technical review.
+1. Consuming teams will transplant code selectively into their own repo and CI standards.
+2. This hub is a handover and acceptance baseline, not a production deployment repository.
+3. ID continuity is required for stakeholder sign-off and historical traceability.

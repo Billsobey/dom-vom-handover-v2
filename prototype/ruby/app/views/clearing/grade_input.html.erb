@@ -1,34 +1,82 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">Start a course in 2026</h2>
-  </div>
-  
-  <div class="content">
-    <h1 class="question">Enter your tariff points</h1>
-    <p class="helper">Enter your known or expected UCAS tariff points. (e.g., 104, 120)</p>
-    
-    <%= form_with url: clearing_grade_input_path, method: :post, local: true do |f| %>
-      <%= f.number_field :grades, 
-          class: 'input-big',
-          placeholder: '104',
-          value: params[:grades].presence || session[:form_data]&.[](:tariff_points),
-          min: 0 %>
-      
-      <%= f.hidden_field :course_code, value: params[:course_code].presence || session[:form_data]&.[](:course_code) %>
-      
-      <div style="margin-top: 16px; text-align: center;">
-        <%= link_to "Don't know your points? Calculate them on UCAS.com", 
-            'https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points',
-            target: '_blank',
-            rel: 'noopener noreferrer',
-            class: 'link' %>
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--application journey-card--grade-input journey-card--with-meta">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
       </div>
-      
-      <div class="nav">
-        <%= link_to 'Back', clearing_course_select_path, class: 'nav-btn' %>
-        <%= f.submit 'Check Eligibility', class: 'primary-btn' %>
+
+      <div class="journey-card__body journey-card__body--application">
+        <% selected_level = session.dig(:form_data, :level).to_s.upcase %>
+        <% level_label =
+             case selected_level
+             when "UG" then "Undergraduate"
+             when "PG" then "Postgraduate"
+             else nil
+             end %>
+        <% selected_course_code = params[:course_code].presence || session.dig(:form_data, :course_code) %>
+        <% selected_course_name = session.dig(:form_data, :course_name) %>
+        <% course_context = selected_course_code.present? ? "#{selected_course_name} (#{selected_course_code})" : selected_course_name %>
+
+        <% if level_label.present? || course_context.present? %>
+          <p class="journey-meta-line">
+            <% if level_label.present? %><%= level_label %><% end %>
+            <% if level_label.present? && course_context.present? %>
+              <span class="journey-meta-line__sep" aria-hidden="true">›</span>
+            <% end %>
+            <% if course_context.present? %><%= course_context %><% end %>
+          </p>
+        <% end %>
+        <h1 class="journey-card__question journey-card__question--grade-input">How many UCAS tariff points do you have?</h1>
+        <p class="journey-grade-input__intro">
+          Enter the total number of your known or expected UCAS tariff points.
+        </p>
+        <p class="journey-grade-input__support">
+          UCAS tariff points are a numerical way of comparing qualifications. If you're unsure, try the
+          <%= link_to "UCAS tariff calculator",
+              "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              class: "journey-grade-input__link" %>.
+        </p>
+
+        <%= form_with url: clearing_grade_input_path, method: :post, local: true, class: "journey-form journey-form--grade-input" do |f| %>
+          <% if flash[:alert].present? %>
+            <p class="journey-card__error"><%= flash[:alert] %></p>
+          <% end %>
+
+          <div class="journey-field journey-field--grade-input">
+            <%= f.label :grades, "Your UCAS tariff points:", class: "journey-field__label journey-field__label--grade-input" %>
+            <%= f.number_field :grades,
+                class: "journey-input journey-input--grade-input",
+                value: params[:grades].presence || session[:form_data]&.[](:tariff_points),
+                min: 0,
+                max: 168,
+                inputmode: "numeric",
+                required: true %>
+          </div>
+
+          <%= f.hidden_field :course_code, value: params[:course_code].presence || session[:form_data]&.[](:course_code) %>
+
+          <div class="journey-actions journey-actions--grade-input">
+            <%= link_to clearing_course_select_path, class: "secondary-btn journey-back-btn" do %>
+              <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+              <span>Back</span>
+            <% end %>
+
+            <%= button_tag type: "submit", class: "primary-btn residency-next" do %>
+              <span>Next</span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          </div>
+        <% end %>
       </div>
-    <% end %>
+    </section>
   </div>
+
+  <%= render "shared/call_script_panel", extra_partial: "shared/tariff_helper" if vom_mode? %>
 </div>

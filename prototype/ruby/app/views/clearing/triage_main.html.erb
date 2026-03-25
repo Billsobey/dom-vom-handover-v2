@@ -1,46 +1,77 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">How can we help?</h2>
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--application">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--application">
+        <h1 class="journey-card__question">What is your enquiry about?</h1>
+        <% if @triage_error.present? %>
+          <p class="journey-card__error"><%= @triage_error %></p>
+        <% end %>
+
+        <%= form_with url: clearing_triage_main_path, method: :post, local: true, class: "journey-form" do %>
+          <fieldset class="journey-choice-list journey-choice-list--triage">
+            <legend class="visually-hidden">Select how we can help</legend>
+
+            <label class="journey-choice">
+              <%= radio_button_tag :action_choice, "status", @selected_action == "status", class: "journey-choice__input" %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label">Check my application</span>
+            </label>
+
+            <label class="journey-choice">
+              <%= radio_button_tag :action_choice, "apply", @selected_action == "apply", class: "journey-choice__input" %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label">Apply for a course</span>
+            </label>
+
+            <label class="journey-choice">
+              <%= radio_button_tag :action_choice, "change_course", @selected_action == "change_course", class: "journey-choice__input" %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label">Change my course</span>
+            </label>
+
+            <label class="journey-choice">
+              <%= radio_button_tag :action_choice, "defer", @selected_action == "defer", class: "journey-choice__input" %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label">Defer my place</span>
+            </label>
+
+            <label class="journey-choice">
+              <%= radio_button_tag :action_choice, "withdraw", @selected_action == "withdraw", class: "journey-choice__input" %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label">Withdraw my application</span>
+            </label>
+
+            <label class="journey-choice">
+              <%= radio_button_tag :action_choice, "accommodation", @selected_action == "accommodation", class: "journey-choice__input" %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label">Enquire about accommodation</span>
+            </label>
+          </fieldset>
+
+          <div class="journey-actions journey-actions--triage">
+            <%= link_to clearing_start_path, class: "secondary-btn journey-back-btn" do %>
+              <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+              <span>Back</span>
+            <% end %>
+
+            <%= button_tag type: "submit", class: "primary-btn residency-next" do %>
+              <span>Next</span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </section>
   </div>
-  
-  <div class="content">
-    <h1 class="question">Select an option below</h1>
-    
-    <div class="tile-container">
-      <%= button_to 'Apply for a course (Clearing)', 
-          clearing_triage_main_path(action_choice: 'apply'),
-          class: 'tile',
-          method: :post %>
-      
-      <%= button_to 'Check my Application', 
-          clearing_triage_main_path(action_choice: 'status'),
-          class: 'tile',
-          method: :post %>
-      
-      <%= button_to 'Accommodation', 
-          clearing_triage_main_path(action_choice: 'accommodation'),
-          class: 'tile',
-          method: :post %>
-      
-      <%= button_to 'Change my Course', 
-          clearing_triage_main_path(action_choice: 'change_course'),
-          class: 'tile',
-          method: :post %>
-      
-      <%= button_to 'Defer my place', 
-          clearing_triage_main_path(action_choice: 'defer'),
-          class: 'tile',
-          method: :post %>
-      
-      <%= button_to 'Withdraw my Application', 
-          clearing_triage_main_path(action_choice: 'withdraw'),
-          class: 'tile',
-          method: :post %>
-    </div>
-    
-    <div class="nav">
-      <%= link_to 'Back', clearing_start_path, class: 'nav-btn' %>
-    </div>
-  </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
 </div>

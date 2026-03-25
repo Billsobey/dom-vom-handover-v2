@@ -11,13 +11,25 @@ module VomScriptHelper
 \n> Thank you, **[Name]**. And just to ensure we route you correctly, are you calling from the UK today, or are you an international student?
 ",
 
+    'clearing/triage_residency' => "
+### **RESIDENCY CHECK**
+
+> Before we continue, please confirm where you normally live.
+\n> If you're in the UK, we'll continue straight away.
+\n> If you're outside the UK, I'll transfer you to our International Admissions team who can support you.
+",
+
     'clearing/triage_main' => "
 ### **TRIAGE**
 
 > Thanks, **[Name]**. How can I help you today?
-\n*   **If applying:** \"That's great! I can certainly help you with a Clearing application today.\"
-*   **If checking status:** \"No problem, I can check the current status of your application for you.\"
-*   **If withdrawing:** \"I can provide you with the information you need to process a withdrawal.\"
+\n> [INSTRUCTION] Use the response that matches their enquiry:
+\n> Checking status: \"No problem, I'll check your application status for you now.\"
+\n> Applying: \"That's great, I can help you start a Clearing application now.\"
+\n> Changing course: \"I can transfer you to Admissions for course-change support.\"
+\n> Deferring: \"I can transfer you to Admissions for deferral guidance.\"
+\n> Withdrawing: \"I can explain the quickest UCAS route to withdraw.\"
+\n> Accommodation: \"I can transfer you to our Accommodation team.\"
 ",
 
     'clearing/international_exit' => "
@@ -26,7 +38,7 @@ module VomScriptHelper
 > As you are an international applicant, your application will need to be handled by our specialist International team.
 \n> They are the experts on visa and entry requirements and will be able to support you best.
 \n> I can connect you to them directly now if you wish?
-\n> Alternatively, you can call them on **+44 1752 585858** at a time that suits you.
+\n> Alternatively, you can call them on **+44 (0)1752 585858** at a time that suits you.
 ",
 
     'clearing/withdrawal_info' => "
@@ -43,7 +55,7 @@ module VomScriptHelper
 
 > I can certainly help with that. I'm going to transfer you to our Admissions team, as they need to discuss the specific course capabilities with you.
 \n> Please hold for just a moment while I connect you.
-\n> *[Warm Transfer to Admissions]*
+\n> [INSTRUCTION] Warm transfer to Admissions.
 ",
 
     'clearing/accommodation_info' => "
@@ -51,7 +63,7 @@ module VomScriptHelper
 
 > No problem. I'm going to connect you to our Accommodation team who can advise on rooms, booking windows, and next steps.
 \n> Please hold for just a moment while I transfer you.
-\n> *[Warm Transfer to Accommodation]*
+\n> [INSTRUCTION] Warm transfer to Accommodation.
 ",
 
     'clearing/deferral_info' => "
@@ -59,7 +71,7 @@ module VomScriptHelper
 
 > I can help with that. Deferral requests need to be reviewed by our Admissions team.
 \n> Please hold for just a moment while I transfer you.
-\n> *[Warm Transfer to Admissions]*
+\n> [INSTRUCTION] Warm transfer to Admissions.
 ",
 
     # --- ID Check Phase ---
@@ -67,9 +79,110 @@ module VomScriptHelper
     'status_check/index' => "
 ### **IDENTITY CHECK**
 
-> Great. To find your record on our system, could I please take your date of birth, email address, and your reference number?
-\n> This would be your **UCAS Personal ID** (the 10-digit number) or your Student Reference Number if you have one.
-\n> *[Enter ID into the box]*
+> To check your application status, do you have your **10-digit UCAS Personal ID number**?
+\n> If yes, please read it out and confirm your **date of birth** so I can verify your record.
+\n> If not, we can continue with a new enquiry instead.
+",
+
+    'status_check/index_error' => "
+### **IDENTITY CHECK — CHECK DETAILS**
+
+> Thanks for bearing with me - we can sort this together.
+\n> The on-screen message says: **{{LOOKUP_ERROR_MESSAGE}}**
+\n> {{LOOKUP_ERROR_DIALOGUE}}
+\n> [INSTRUCTION] {{LOOKUP_ERROR_INSTRUCTION}}
+",
+
+    'status_check/index_no_ucas' => "
+### **NO UCAS ID AVAILABLE**
+
+> Thank you for confirming that you don't have a UCAS Personal ID available.
+\n> Before starting a new enquiry, I'll quickly check if we can find your existing record another way.
+",
+
+    'status_check/verification' => "
+### **ALTERNATIVE VERIFICATION**
+
+\n> Before we start a new enquiry, I can quickly check whether we already hold a matching record for you.
+\n> Please choose one route:
+\n> - **Email route:** the email address you've used with us before.
+\n> - **SRN route:** your Student Reference Number (SRN), plus your date of birth.
+\n> You only need one route.
+\n> If you don't have either an email address or SRN with us, select that option and we'll continue straight to a new Clearing enquiry.
+",
+
+    'status_check/verification_error' => "
+### **ALTERNATIVE VERIFICATION — CHECK DETAILS**
+
+> Thanks for your patience - we'll go step by step.
+\n> The on-screen message says: **{{LOOKUP_ERROR_MESSAGE}}**
+\n> {{LOOKUP_ERROR_DIALOGUE}}
+\n> [INSTRUCTION] {{LOOKUP_ERROR_INSTRUCTION}}
+",
+
+    'status_check/email_verification' => "
+### **EMAIL CODE VERIFICATION**
+
+> Thanks. We've sent a 4-digit verification code to the email address provided.
+\n> Please ask the caller to read the code back to you.
+\n> For this prototype, the successful verification code is **1111**.
+\n> If the caller has not received the code, select **Resend code**.
+\n> If needed, you can choose another verification method or skip to a new Clearing enquiry.
+",
+
+    'status_check/email_verification_invalid' => "
+### **EMAIL CODE VERIFICATION — INVALID CODE**
+
+> That code didn't match.
+\n> Please ask the caller to check their email and read the 4-digit code again.
+\n> For this prototype, the successful verification code is **1111**.
+\n> If needed, select **Resend code**, choose another method, or skip to a new Clearing enquiry.
+",
+
+    'status_check/email_verification_resent' => "
+### **EMAIL CODE VERIFICATION — CODE RESENT**
+
+> I've resent the verification code now.
+\n> Please ask the caller to check their inbox and read the 4-digit code back to you.
+\n> For this prototype, the successful verification code is **1111**.
+",
+
+    'status_check/index_invalid' => "
+### **IDENTITY CHECK — INVALID FORMAT**
+
+> That reference number doesn't look complete yet.
+\n> A **UCAS Personal ID** should be a **10-digit number** with no spaces or hyphens.
+\n> Could you please read that number out again from your **UCAS Hub** or UCAS email?
+\n> If you don't have a UCAS number after all, let me know and we can decide the next best route together.
+",
+
+    'status_check/index_not_found' => "
+### **IDENTITY CHECK — NO MATCH FOUND**
+
+> I can't find a record matching that UCAS Personal ID just yet.
+\n> Let's double-check the number together first in case a digit has been entered incorrectly.
+\n> If you can, please re-enter the UCAS number and try again.
+\n> If you don't actually have a UCAS number, select that option and we'll continue with a new enquiry instead.
+",
+
+    'status_check/admissions_support' => "
+### **ADMISSIONS TRANSFER**
+
+> Thanks for confirming that you do have a UCAS number, even though it isn't matching here.
+\n> The next best step is for me to warm transfer you to our Admissions team so they can review the record manually.
+\n> They can check UCAS matching issues, identity mismatches, and any application exceptions with you directly.
+\n> Please hold for a moment while I connect you.
+\n> [INSTRUCTION] Warm transfer to Admissions.
+",
+
+    'status_check/admissions_support_no_vacancies' => "
+### **ADMISSIONS TRANSFER — NO ALTERNATIVE VACANCIES**
+
+> Thanks for waiting. This course currently has no viable alternative vacancies in the digital cross-sell route.
+\n> The best next step is for me to warm transfer you to Admissions so they can review wider options with you directly.
+\n> They can discuss course-family alternatives and advise on immediate next steps.
+\n> Please hold for a moment while I connect you.
+\n> [INSTRUCTION] Warm transfer to Admissions.
 ",
 
     'status_check/show' => "
@@ -77,7 +190,7 @@ module VomScriptHelper
 
 > Thank you for those details. I've successfully found your record on our system.
 \n> Let me just bring up your application status...
-\n> *[Read the status displayed on screen]*
+\n> [INSTRUCTION] Read the status shown on screen and use the matching status script.
 ",
 
     # --- Application Phase ---
@@ -86,6 +199,7 @@ module VomScriptHelper
 ### **LEVEL OF STUDY**
 
 > Okay, let's get a new application started for you.
+\n> If we already have this right from your previous details, it will be shown as: **{{LEVEL_LABEL}}**.
 \n> Are you looking to study an **Undergraduate** degree (like a BSc or BA) or are you interested in a **Postgraduate** course?
 ",
 
@@ -95,22 +209,45 @@ module VomScriptHelper
 > Thank you for your interest. Our digital clearing service is currently designed for Undergraduate courses only.
 \n> However, our Admissions team would be delighted to help you with a Postgraduate enquiry.
 \n> I can connect you to them directly now if you wish?
-\n> Alternatively, you can give them a call on **+44 1752 585858** at a time that suits you.
+\n> Alternatively, you can give them a call on **+44 (0)1752 585858** at a time that suits you.
 ",
 
     'clearing/course_select' => "
 ### **COURSE SELECTION**
 
-> Which course are you interested in studying with us at Plymouth?
-\n> *[Select the course from the list]*
+> You're currently on the **{{LEVEL_LABEL}}** route.
+\n> Which course are you interested in studying with us at Plymouth?
+\n> Take your time, and tell me the exact course title so I can select the right option.
+",
+
+    'clearing/no_vacancies' => "
+### **COURSE FULL - ALTERNATIVE OPTIONS**
+
+> I'm sorry, **{{UNAVAILABLE_COURSE_NAME}}** currently has no vacancies in Clearing.
+\n> I can still help you today by checking a closely related course that does have places available.
+\n> The options I can offer are:
+\n{{CROSS_SELL_OPTIONS_DIALOGUE}}
+\n> Which of these would you like me to continue with?
+\n> If you'd prefer, we can go back and do a full course search instead.
+",
+
+    'clearing/top_up_info' => "
+### **TOP-UP COURSE GUIDANCE**
+
+> A top-up route is usually for applicants who already hold a relevant **Level 5 qualification** such as an HND or foundation degree.
+\n> At Plymouth, top-up entry is course-specific and reviewed by Admissions against previous study and subject match.
+\n> If the caller wants to explore this option now, direct them to the top-up courses page and offer Admissions contact support on **+44 (0)1752 585858**.
 ",
 
     'clearing/pharmacy_exit' => "
 ### **PHARMACY EXCEPTION**
 
-> For Pharmacy applications, we actually partner effectively with the **University of Bath**.
-\n> You will need to contact them directly to apply for the MPharm course.
-\n> Would you like me to provide you with their contact details?
+> For Pharmacy applications, we partner with the **University of Bath** for the MPharm route.
+\n> The official contact route is:
+\n> - Course enquiries: **+44 (0)1225 386106**
+\n> - Undergraduate Selection: **+44 (0)1225 383019**
+\n> - Email: **admissions@bath.ac.uk**
+\n> Would you like me to repeat those details for you before we continue?
 ",
 
     'clearing/medicine_exit' => "
@@ -119,18 +256,28 @@ module VomScriptHelper
 > I'm afraid we cannot process applications for Medicine or Dentistry over this general Clearing hotline.
 \n> You will need to speak to our specialist Admissions team for advice on these programmes.
 \n> I can connect you to them directly now if you wish?
-\n> Alternatively, you can call them on **+44 1752 585858**.
+\n> Alternatively, you can call them on **+44 (0)1752 585858**.
 ",
 
     'clearing/grade_input' => "
 ### **QUALIFICATIONS**
 
-> To check your eligibility for this course, I just need to capture your current tariff points.
+> Thanks. I can see we're checking **{{COURSE_CONTEXT}}** on the **{{LEVEL_LABEL}}** route.
+\n> To check your eligibility for this course, I just need to capture your current tariff points.
 \n> **Could you confirm your total UCAS Tariff points?**
-\n> *[Enter points]*
-\n> *[If they don't know]*: \"That's not a problem. If you tell me your grades (for example, your A-levels or BTEC results), we can work it out together.\" 
+\n> If you don't know the total, that's not a problem. If you tell me your grades, we can work it out together.
+\n> [INSTRUCTION] Enter the tariff points once confirmed.
+",
 
-\n> And could you also confirm that you have achieved passing grades in GCSE Maths and English?
+    'clearing/entry_requirements' => "
+### **ADDITIONAL ENTRY REQUIREMENTS**
+
+> Thank you. We're checking **{{COURSE_CONTEXT}}** on the **{{LEVEL_LABEL}}** route, with tariff points entered as **{{TARIFF_POINTS}}**.
+\n> I now need to confirm whether you meet the additional entry requirements shown on screen.
+\n> Please confirm whether these requirements have been achieved.
+\n> The additional qualifications currently shown are:
+\n{{ADDITIONAL_QUALIFICATIONS_DIALOGUE}}
+\n> I'll go through each requirement with you, and you can answer yes or no.
 ",
 
     'clearing/ucas_lookup' => "
@@ -139,8 +286,33 @@ module VomScriptHelper
 > I'm delighted to let you know that you have been made a **Digital Offer** for **{{COURSE_NAME}}**.
 \n> To complete this and send you a confirmation email, do you have your **10-digit UCAS Personal ID** to hand?
 \n> This is the reference number on your UCAS correspondence.
-\n> *[If they have it, enter it now and search]*
-\n> *[If they don't have it, proceed to collect details manually]*
+\n> If you have it, I'll search for your record now.
+\n> If you don't have it with you, that's fine — I can continue by taking your details manually.
+",
+
+    'clearing/ucas_lookup_no_ucas' => "
+### **UCAS CHECK SKIPPED**
+
+> Thanks for confirming earlier that you don't have a UCAS Personal ID.
+\n> I'll continue by taking your details manually so we can complete the offer capture.
+",
+
+    'clearing/ucas_lookup_invalid' => "
+### **UCAS ID CHECK — INVALID FORMAT**
+
+> It looks like that UCAS Personal ID isn't in the right format yet.
+\n> It should be a **10-digit number** with no spaces or hyphens.
+\n> Could you please read that number out again from your **UCAS Hub** or UCAS email?
+\n> If you don't have a UCAS number available, let me know and I can continue by taking your details manually.
+",
+
+    'clearing/ucas_lookup_not_found' => "
+### **UCAS ID CHECK — NO MATCH FOUND**
+
+> I can't find a record matching that UCAS Personal ID just yet.
+\n> Let's first double-check the number together to make sure it has been entered correctly.
+\n> If you definitely have a UCAS number and it still doesn't match, we can try again once more.
+\n> If you don't have a UCAS number available after all, that's fine — I can continue by taking your details manually instead.
 ",
 
     'clearing/offer_complete_confirm' => "
@@ -151,7 +323,7 @@ module VomScriptHelper
 \n> - **Name:** {{FULL_NAME}}
 \n> - **Email:** {{EMAIL}}
 \n> - **Mobile:** {{MOBILE}}
-\n> Is all of that correct? *[Update any changes]*
+\n> Is all of that correct, or would you like me to update anything now?
 \n> Perfect. I'll send your confirmation email to **{{EMAIL}}** now.
 ",
 
@@ -175,6 +347,20 @@ module VomScriptHelper
 \n> Our institution code is **P60** and the course code is **{{COURSE_CODE}}**.
 \n> Courses can fill up quickly during Clearing, so please don't delay.
 \n> Is there anything else I can help you with today?
+",
+
+    'clearing/result_offer' => "
+### **DIGITAL OFFER CONFIRMED**
+
+> Great news — your digital offer for **{{COURSE_NAME}}** is now confirmed.
+\n> Your enquiry reference is **{{ENQUIRY_ID}}**, and confirmation has been sent to **{{EMAIL}}**.
+\n> The next important step is to submit this choice in your **UCAS Hub** as soon as possible.
+\n> Before we finish, please make sure you note these details:
+\n> Our institution code is **P60**.
+\n> Your course code is **{{COURSE_CODE}}**.
+\n> In Clearing, only one UCAS choice can be active at a time.
+\n> Until UCAS sends us the submitted application, we cannot progress this offer further.
+\n> Do you have any questions about these next steps?
 "
   }
 
@@ -213,6 +399,14 @@ module VomScriptHelper
 \n> I'm going to transfer you to our Admissions Tutor who will check your details and talk you through the interview process.
 \n> Please hold the line for me.
 ",
+    'INTERVIEW_REQUIRED' => "
+### **INTERVIEW REQUIRED**
+
+> Thank you for expressing your interest in this course.
+> You do meet our academic requirements, but this specific course requires a short **interview** (or professional values check) before we can release an offer.
+\n> I'm going to transfer you to our Admissions Tutor who will check your details and talk you through the interview process.
+\n> Please hold the line for me.
+",
     'PORTFOLIO_NEEDED' => "
 ### **PORTFOLIO / AUDITION REQUIRED**
 
@@ -237,7 +431,7 @@ module VomScriptHelper
 ### **NON-VERBAL OFFER**
 
 > Thank you for expressing your interest.
-> Looking at your profile, we need to review your application just a little further before we can make a final decision.
+> You meet the tariff requirement, but additional entry requirements still need to be reviewed before we can make a final decision.
 \n> I'm going to refer your details to our Admissions team now.
 \n> They will review your broader application and let you know if they wish to proceed.
 \n> Please hold while I consult with them.
@@ -246,7 +440,7 @@ module VomScriptHelper
 ### **NON-VERBAL OFFER**
 
 > Thank you for expressing your interest.
-> Looking at your profile, we need to review your application just a little further before we can make a final decision.
+> You meet the tariff requirement, but additional entry requirements still need to be reviewed before we can make a final decision.
 \n> I'm going to refer your details to our Admissions team now.
 \n> They will review your broader application and let you know if they wish to proceed.
 \n> Please hold while I consult with them.
@@ -330,21 +524,97 @@ module VomScriptHelper
 
 > **However**, I don't want this to be the end of your journey with Plymouth...
 
-> **[Cross-sell section - if alternatives available]**
-> I can see that we have some related courses that might be a great fit for you. Let me tell you about a couple of options:
+> [INSTRUCTION] If cross-sell options are available, use this wording:
+\n> I can see that we have some related courses that might be a great fit for you. Let me tell you about an option now.
 
 > **{{CROSS_SELL_OPTION_1}}** — This course has similar subject matter and a slightly lower entry requirement.
 
 > Would you like me to check your eligibility for one of these alternatives?
 
-> **[If no alternatives]**
-> Alternatively, you might also consider our **Foundation Year programmes**, which are specifically designed to prepare you for degree-level study. Many students find this a brilliant stepping stone.
+> [INSTRUCTION] If no alternatives are listed, use this wording instead:
+\n> You could also consider our **Foundation Year programmes**, which are designed to prepare you for degree-level study.
 
-    > Would you like me to tell you more about the Foundation Year options we have available?
+> Would you like me to tell you more about the Foundation Year options we have available?
 "
   }
 
+  VOM_OUTCOME_STATE_SCRIPTS = {
+    'eligible_can_proceed' => "
+### **ELIGIBLE — CAN PROCEED**
+
+> Great news — based on your tariff points, you're eligible to apply for **{{COURSE_NAME}}**.
+\n> I can now capture contact details so we can prepare your digital offer.
+\n> [INSTRUCTION] Select **Complete your details**.
+",
+    'eligible_upsell' => "
+### **ELIGIBLE — DIRECT ENTRY OPPORTUNITY**
+
+> Based on your tariff points, you may be eligible for direct entry rather than the foundation route.
+\n> I can explain both options, and then we'll continue with your preferred route.
+\n> [INSTRUCTION] Confirm the selected route and continue.
+",
+    'eligible_evidence_required' => "
+### **ELIGIBLE — EVIDENCE REQUIRED**
+
+> You meet the tariff requirement, but we still need Admissions to review additional evidence before we can complete an offer.
+\n> This could include interview, portfolio, or related requirements.
+\n> [INSTRUCTION] Direct to Admissions on **+44 1752 585858**.
+",
+    'requirement_barrier' => "
+### **REQUIREMENT BARRIER**
+
+> You've met the tariff requirement, but additional entry requirements are not yet confirmed.
+\n> Admissions need to review this before any offer can proceed.
+\n> [INSTRUCTION] Direct to Admissions on **+44 1752 585858**.
+",
+    'refer_admissions' => "
+### **REFER TO ADMISSIONS**
+
+> This course requires an Admissions team review and cannot be progressed as a direct digital offer from this screen.
+\n> Please transfer the caller to Admissions to continue the enquiry.
+\n> [INSTRUCTION] Direct to Admissions on **+44 1752 585858**.
+",
+    'not_eligible_downsell' => "
+### **FOUNDATION ROUTE — CAN PROCEED**
+
+> You're not eligible for the standard degree route today, but you can proceed on a foundation pathway.
+\n> You're eligible to apply for **{{FOUNDATION_ROUTE_NAME}}**.
+\n> The foundation route includes an extra preparatory year before progression to the full degree.
+\n> [INSTRUCTION] Select **Choose foundation route**.
+",
+    'not_eligible_related_foundation' => "
+### **ALTERNATIVE FOUNDATION ROUTES AVAILABLE**
+
+> The selected course is currently closed for this intake.
+\n> I can offer alternative related courses that still have places available.
+\n> Let's go through those options now and continue with your preferred course.
+",
+    'not_eligible_alternative_foundation' => "
+### **ALTERNATIVE FOUNDATION ROUTES AVAILABLE**
+
+> You're not eligible for the selected course route right now.
+\n> I can offer alternative courses and check those with you now.
+\n> We'll continue with the option you prefer.
+",
+    'not_eligible_foundation' => "
+### **NOT ELIGIBLE — NO VIABLE ROUTE**
+
+> We can't progress this enquiry on the selected course, and there are no suitable alternatives available in this flow.
+\n> You can review other course options and start a new search if you'd like to continue.
+\n> [INSTRUCTION] Select **Start over**.
+"
+  }.freeze
+
   STATUS_SCRIPTS = {
+    'DOM_VOM_OFFERED' => "
+### **DOM/VOM INVITATION IN PLACE**
+
+> I can see that you have a University of Plymouth DOM/VOM invitation in this intake cycle.
+\n> This is an invitation to apply to a course, rather than an existing application decision.
+\n> Before starting a new enquiry, please review the latest details in your **UCAS Hub**.
+\n> If anything looks wrong, I can transfer you to Admissions for manual review.
+",
+
     'U/F' => "
 ### **UNCONDITIONAL FIRM (U/F)**
 
@@ -369,10 +639,11 @@ module VomScriptHelper
 ### **CONDITIONAL FIRM (C/F)**
 
 > I can see your record is currently **Conditional Firm**.
-\n> Can I just check whether you have looked on your UCAS Hub for the list of outstanding conditions?
+\n> Can I just check whether you have looked on the **Applicant portal** for the list of outstanding conditions?
 \n> **Have you met all of these conditions including any outstanding exam results?**
-\n> *   **YES:** \"Okay, that's great. I'll pass you to Admissions to finalize that.\" *[Transfer to Admissions]*
-> *   **NO (Waiting for results):** \"Okay, no problem. As we are still waiting for your results, we will simply update our decision once we receive them. Your offer is perfectly secure until then.\"
+\n> If YES, say: \"Okay, that's great. I'll pass you to Admissions to finalise that now.\"
+\n> If NO (waiting for results), say: \"Okay, no problem. As we are still waiting for your results, we'll update our decision once we receive them. Your offer remains secure until then.\"
+\n> [INSTRUCTION] If YES, warm transfer to Admissions.
 ",
 
     'C/I' => "
@@ -383,12 +654,50 @@ module VomScriptHelper
 \n> If that doesn't work out and you are rejected from your Firm choice, you will change to Conditional Firm with us.
 ",
 
+    'C/F+C/I' => "
+### **DUAL STATUS: CONDITIONAL FIRM + CONDITIONAL INSURANCE**
+
+> I can see you currently hold two active choices with us: **Conditional Firm** on **{{MULTI_CF_COURSE}}** and **Conditional Insurance** on **{{MULTI_CI_COURSE}}**.
+\n> Both choices have conditions, so please check each set of conditions in your **UCAS Hub** and keep your evidence ready.
+\n> If you meet your Firm conditions, your Firm place is the one that is confirmed.
+\n> If your Firm conditions are not met, your Insurance choice can be considered if its conditions are met.
+\n> UCAS does not let applicants swap Firm and Insurance choices later, so if they want a route change, discuss Clearing options.
+",
+
+    'C/F+U/I' => "
+### **DUAL STATUS: CONDITIONAL FIRM + UNCONDITIONAL INSURANCE**
+
+> I can see you currently hold **Conditional Firm** on **{{MULTI_CF_COURSE}}** and **Unconditional Insurance** on **{{MULTI_UI_COURSE}}**.
+\n> Your Firm choice remains your first priority and will be confirmed if its conditions are met.
+\n> If your Firm conditions are not met, your Unconditional Insurance choice remains available as your backup.
+\n> Please review both choices in your **UCAS Hub** before deciding your next step.
+\n> UCAS does not let applicants swap Firm and Insurance choices later, so if they want a route change, discuss Clearing options.
+",
+
+    'U/F+C/I' => "
+### **DUAL STATUS: UNCONDITIONAL FIRM + CONDITIONAL INSURANCE**
+
+> I can see you currently hold **Unconditional Firm** on **{{MULTI_UF_COURSE}}** and **Conditional Insurance** on **{{MULTI_CI_COURSE}}**.
+\n> Your Firm place is already confirmed.
+\n> If you are reviewing alternatives, please check the conditions attached to your Insurance choice in your **UCAS Hub**.
+\n> If you want to discuss changing route, we can speak with Admissions about the available options.
+",
+
+    'U/F+U/I' => "
+### **DUAL STATUS: UNCONDITIONAL FIRM + UNCONDITIONAL INSURANCE**
+
+> I can see you currently hold **Unconditional Firm** on **{{MULTI_UF_COURSE}}** and **Unconditional Insurance** on **{{MULTI_UI_COURSE}}**.
+\n> Your Firm place is already confirmed.
+\n> Please review both records in your **UCAS Hub** and decide which route you want to progress.
+\n> If you need help comparing options, we can discuss this with Admissions.
+",
+
     'R' => "
 ### **REJECTED (R)**
 
 > **Application Status**
 \n> I'm afraid that the update on your application is that it was **not successful** in this cycle.
-\n> I know this is disappointing news. If you would like formal feedback on how this decision was reached, you can request it by emailing **admissions@plymouth.ac.uk**.
+\n> I know this is disappointing news. If you still want to study with us this year, the next step is to start a **new Clearing enquiry**.
 ",
 
     'R_ALERT' => "
@@ -396,9 +705,9 @@ module VomScriptHelper
 
 > **Application Status**
 \n> I'm afraid that update on your application is that we cannot confirm your place at this time.
-\n> *[Check Salesforce Alert Reason]*
+\n> [INSTRUCTION] Check the Salesforce alert reason.
 \n> The note on your file says this is due to: **{{REASON}}**.
-\n> Do you have any questions about this that I can answer for you?
+\n> If the caller still wants to study with us this year, proceed by starting a **new Clearing enquiry**.
 ",
 
     'W' => "
@@ -472,18 +781,23 @@ module VomScriptHelper
 "
   }.freeze
 
-  def current_vom_script
+  def current_vom_script(include_heading: true)
     key = "#{controller_name}/#{action_name}"
     
-    # Special handling for result page which depends on dynamic outcome
-    if key == 'clearing/result' && @result.present?
-      script = VOM_OUTCOME_SCRIPTS[@result[:outcome]] || VOM_OUTCOME_SCRIPTS['REJECT']
-      return format_script(script)
+    if key == "clearing/outcome" && @result.present?
+      outcome_state = ClearingOutcomeMapper.state_for(@result).to_s
+      script = VOM_OUTCOME_STATE_SCRIPTS[outcome_state] || VOM_OUTCOME_SCRIPTS[@result[:outcome]] || VOM_OUTCOME_SCRIPTS['REJECT']
+      return format_script(script, include_heading: include_heading)
+    end
+
+    if key == "clearing/result"
+      return format_script(VOM_SCRIPTS["clearing/result_offer"], include_heading: include_heading)
     end
 
     # Status scripts are driven by the applicant status code (mirrors the React prototype).
-    if key == 'status_check/show' && @current_status.present?
-      return format_script(STATUS_SCRIPTS[@current_status] || VOM_SCRIPTS[key])
+    if %w[status_check/show status_check/result].include?(key) && @current_status.present?
+      script_key = confirmation_status_script_key
+      return format_script(STATUS_SCRIPTS[script_key] || STATUS_SCRIPTS[@current_status] || VOM_SCRIPTS["status_check/show"], include_heading: include_heading)
     end
 
     # Post-offer scripts are driven by the details-capture mode.
@@ -496,25 +810,120 @@ module VomScriptHelper
         end
 
       template = VOM_SCRIPTS[script_key]
-      return format_script(template) if template
+      return format_script(template, include_heading: include_heading) if template
     end
 
-    return format_script(VOM_SCRIPTS[key]) if VOM_SCRIPTS[key]
+    if key == 'clearing/ucas_lookup'
+      script_key =
+        if @no_ucas_confirmed
+          'clearing/ucas_lookup_no_ucas'
+        else
+          case @lookup_state
+          when :invalid then 'clearing/ucas_lookup_invalid'
+          when :not_found then 'clearing/ucas_lookup_not_found'
+          else 'clearing/ucas_lookup'
+          end
+        end
+
+      template = VOM_SCRIPTS[script_key]
+      return format_script(template, include_heading: include_heading) if template
+    end
+
+    if %w[status_check/index status_check/lookup].include?(key)
+      script_key =
+        if @has_ucas_number == 'no'
+          'status_check/index_no_ucas'
+        elsif @lookup_state.present? || @verification_error.present?
+          'status_check/index_error'
+        else
+          'status_check/index'
+        end
+
+      template = VOM_SCRIPTS[script_key]
+      return format_script(template, include_heading: include_heading) if template
+    end
+
+    if key == "status_check/verification"
+      script_key = (@lookup_state.present? || @verification_error.present?) ? "status_check/verification_error" : "status_check/verification"
+
+      template = VOM_SCRIPTS[script_key]
+      return format_script(template, include_heading: include_heading) if template
+    end
+
+    if key == "status_check/email_verification"
+      script_key =
+        case @verification_code_state
+        when :invalid then "status_check/email_verification_invalid"
+        when :resent then "status_check/email_verification_resent"
+        else "status_check/email_verification"
+        end
+
+      template = VOM_SCRIPTS[script_key]
+      return format_script(template, include_heading: include_heading) if template
+    end
+
+    if key == "status_check/admissions_support"
+      script_key =
+        if @admissions_support_reason == "no_vacancies"
+          "status_check/admissions_support_no_vacancies"
+        else
+          "status_check/admissions_support"
+        end
+
+      template = VOM_SCRIPTS[script_key]
+      return format_script(template, include_heading: include_heading) if template
+    end
+
+    return format_script(VOM_SCRIPTS[key], include_heading: include_heading) if VOM_SCRIPTS[key]
 
     nil
   end
 
-  def format_script(template)
+  def format_script(template, include_heading: true)
     return nil if template.nil?
     
     # Values from session or instance variables
     course_name = @result&.dig(:course_name) || @course_name || session[:form_data]&.[](:course_name) || 'this course'
     course_code = @result&.dig(:course_code) || @course_code || session[:form_data]&.[](:course_code) || ''
+    level_code = @selected_level || session[:form_data]&.[](:level)
+    level_label = level_label_for(level_code)
+    tariff_points = @tariff_points || session[:form_data]&.[](:tariff_points) || "not yet provided"
+    course_context = course_code.present? ? "#{course_name} (#{course_code})" : course_name
+    unavailable_course_name = @unavailable_course&.name || session[:form_data]&.[](:unavailable_course_name) || course_name
+    additional_qualifications_dialogue = additional_qualifications_dialogue_for(course_code)
+    lookup_feedback = lookup_feedback_content
     
     # Format cross-sells
     cross_options = @result&.dig(:cross_sell_options) || session[:result]&.[](:cross_sell_options) || []
-    cross_sell_1 = cross_options[0] ? "#{cross_options[0][:name]} (#{cross_options[0][:code]})" : ""
-    cross_sell_2 = cross_options[1] ? "#{cross_options[1][:name]} (#{cross_options[1][:code]})" : ""
+    if cross_options.blank? && defined?(@cross_sell_courses) && @cross_sell_courses.present?
+      cross_options = @cross_sell_courses.map do |course|
+        { name: course.name, code: course.code, tariff_points: course.tariff_points }
+      end
+    end
+
+    format_option = lambda do |option|
+      next "" unless option
+      name = option[:name].to_s
+      code = option[:code].presence
+      code.present? ? "#{name} (#{code})" : name
+    end
+    cross_sell_1 = format_option.call(cross_options[0])
+    cross_sell_2 = format_option.call(cross_options[1])
+    cross_sell_options_list = if cross_options.present?
+      cross_options.each_with_index.map { |option, index| "#{index + 1}. **#{format_option.call(option)}**" }.join("\n")
+    else
+      "1. **No alternatives currently listed**"
+    end
+    cross_sell_options_dialogue = if cross_options.present?
+      cross_options.each_with_index.map { |option, index| "> Option #{index + 1}: **#{format_option.call(option)}**." }.join("\n")
+    else
+      "> I do not currently have alternative courses listed for this route."
+    end
+    foundation_route_name = cross_options.find { |option| option[:name].to_s.match?(/foundation/i) }&.dig(:name).presence || "#{course_name} with Foundation"
+    recommended_foundation_name =
+      @result&.dig(:recommended_foundation_course, :name) ||
+      session[:result]&.dig(:recommended_foundation_course, :name) ||
+      foundation_route_name
     
     upsell_course = @result&.dig(:upsell_course) || session[:result]&.[](:upsell_course)
 
@@ -523,26 +932,54 @@ module VomScriptHelper
     mobile = @phone || session[:form_data]&.[](:phone) || ''
     reason = @alert_reason || @applicant&.alert_reason || ''
     
+    multi_course_context_by_status = {}
+    [@primary_status_entry, *@additional_status_entries].compact.each do |entry|
+      status = entry[:status_code].to_s
+      next if status.blank? || multi_course_context_by_status.key?(status)
+
+      name = entry[:course_name].presence || "course not listed"
+      code = entry[:course_code].presence
+      multi_course_context_by_status[status] = code.present? ? "#{name} (#{code})" : name
+    end
+
     replacements = {
       '{{COURSE_NAME}}' => course_name,
       '{{COURSE_CODE}}' => course_code,
+      '{{COURSE_CONTEXT}}' => course_context,
+      '{{LEVEL_LABEL}}' => level_label,
+      '{{TARIFF_POINTS}}' => tariff_points,
+      '{{UNAVAILABLE_COURSE_NAME}}' => unavailable_course_name,
       '{{CROSS_SELL_OPTION_1}}' => cross_sell_1,
       '{{CROSS_SELL_OPTION_2}}' => cross_sell_2,
+      '{{CROSS_SELL_OPTIONS_LIST}}' => cross_sell_options_list,
+      '{{CROSS_SELL_OPTIONS_DIALOGUE}}' => cross_sell_options_dialogue,
       '{{UPSELL_COURSE_NAME}}' => upsell_course ? upsell_course[:name] : '',
       '{{UPSELL_COURSE_CODE}}' => upsell_course ? upsell_course[:code] : '',
+      '{{FOUNDATION_ROUTE_NAME}}' => foundation_route_name,
+      '{{RECOMMENDED_FOUNDATION_NAME}}' => recommended_foundation_name,
       '{{CONTACT_PHONE}}' => session[:form_data]&.[](:phone) || 'the number you provided',
       '{{CONTACT_EMAIL}}' => session[:form_data]&.[](:email) || 'the email you provided',
       '{{FULL_NAME}}' => full_name,
       '{{EMAIL}}' => email,
       '{{MOBILE}}' => mobile,
       '{{REASON}}' => reason,
-      '{{ENQUIRY_ID}}' => @enquiry_id || 'PENDING'
+      '{{ENQUIRY_ID}}' => @enquiry_id || 'PENDING',
+      '{{ADDITIONAL_QUALIFICATIONS_DIALOGUE}}' => additional_qualifications_dialogue,
+      '{{LOOKUP_ERROR_MESSAGE}}' => lookup_feedback[:message],
+      '{{LOOKUP_ERROR_DIALOGUE}}' => lookup_feedback[:dialogue],
+      '{{LOOKUP_ERROR_INSTRUCTION}}' => lookup_feedback[:instruction],
+      '{{MULTI_CF_COURSE}}' => multi_course_context_by_status['C/F'] || "course not listed",
+      '{{MULTI_CI_COURSE}}' => multi_course_context_by_status['C/I'] || "course not listed",
+      '{{MULTI_UF_COURSE}}' => multi_course_context_by_status['U/F'] || "course not listed",
+      '{{MULTI_UI_COURSE}}' => multi_course_context_by_status['U/I'] || "course not listed"
     }
     
     script = template
     replacements.each do |key, value|
       script = script.gsub(key, value.to_s)
     end
+
+    script = script.sub(/\A\s*###\s+.*?(?:\r?\n)+/, '') unless include_heading
     
     simple_markdown(script).html_safe
   end
@@ -554,6 +991,7 @@ module VomScriptHelper
     out = +""
 
     in_blockquote = false
+    current_blockquote_class = nil
     in_ul = false
     in_ol = false
 
@@ -572,6 +1010,7 @@ module VomScriptHelper
       if in_blockquote
         out << "</blockquote>"
         in_blockquote = false
+        current_blockquote_class = nil
       end
     end
 
@@ -595,9 +1034,24 @@ module VomScriptHelper
       # Blockquotes: > text
       if stripped =~ /^\s*>\s?(.*)$/
         flush_lists.call
-        out << "<blockquote>" unless in_blockquote
-        in_blockquote = true
-        out << "<p>#{inline_markdown(Regexp.last_match(1).strip)}</p>"
+        quote_text = Regexp.last_match(1).strip
+        instruction = quote_text.match?(/\A\[INSTRUCTION\]\s*/i)
+        quote_text = quote_text.sub(/\A\[INSTRUCTION\]\s*/i, "").strip if instruction
+        blockquote_class = instruction ? "call-script-panel__instruction" : nil
+
+        if !in_blockquote || current_blockquote_class != blockquote_class
+          close_blockquote.call
+          class_attr = blockquote_class.present? ? " class=\"#{blockquote_class}\"" : ""
+          out << "<blockquote#{class_attr}>"
+          in_blockquote = true
+          current_blockquote_class = blockquote_class
+        end
+
+        if instruction
+          out << "<p><strong class=\"call-script-panel__instruction-label\">Instruction:</strong> #{inline_markdown(quote_text)}</p>"
+        else
+          out << "<p>#{inline_markdown(quote_text)}</p>"
+        end
         next
       end
 
@@ -639,5 +1093,135 @@ module VomScriptHelper
 
     # Italic: *text*
     escaped.gsub(/\*(?!\s)([^*]+?)\*/, '<em>\1</em>')
+  end
+
+  def level_label_for(level_code)
+    case level_code.to_s.upcase
+    when "UG"
+      "Undergraduate"
+    when "PG"
+      "Postgraduate"
+    else
+      "Not yet confirmed"
+    end
+  end
+
+  def additional_qualifications_dialogue_for(course_code)
+    resolved_course =
+      @course ||
+      begin
+        normalized_code = course_code.to_s.upcase
+        normalized_code.present? ? Course.find_by(code: normalized_code) : nil
+      end
+
+    requirements = []
+    if resolved_course&.gcse_requirements.present?
+      requirements << "GCSE requirements: #{resolved_course.gcse_requirements}"
+    end
+
+    other_requirements =
+      if defined?(@other_entry_requirements) && @other_entry_requirements.present?
+        @other_entry_requirements
+      else
+        resolved_course&.parsed_other_entry_requirements
+      end
+
+    if other_requirements&.dig(:intro).present?
+      requirements << other_requirements[:intro]
+    end
+
+    Array(other_requirements&.dig(:items)).each do |item|
+      requirements << item
+    end
+
+    return "> - No additional qualification checks are currently listed on screen." if requirements.empty?
+
+    requirements.map { |item| "> - #{item}" }.join("\n")
+  end
+
+  def lookup_feedback_content
+    error_key = @lookup_error_key&.to_sym
+    message = @verification_error.presence || default_lookup_error_message
+
+    dialogue, instruction =
+      case error_key
+      when :ucas_and_dob_blank
+        ["Could you give me both your 10-digit UCAS Personal ID and your date of birth now, and I'll re-enter them for you?", "Ask for both values and re-enter both fields before continuing."]
+      when :ucas_blank
+        ["Could you read out your 10-digit UCAS Personal ID for me now?", "Capture the UCAS Personal ID and retry the lookup."]
+      when :dob_blank
+        ["Could you confirm your date of birth in day, month, year format?", "Capture date of birth and rerun the check."]
+      when :ucas_invalid
+        ["Let's check that UCAS Personal ID together - it needs to be exactly 10 digits with no spaces.", "Read back the UCAS number to the caller and retry once corrected."]
+      when :dob_invalid
+        ["No problem - let's enter the date of birth again carefully in day, month, year order.", "Re-enter a valid date of birth format and retry."]
+      when :dob_mismatch
+        ["The UCAS ID and date of birth are not matching on record, so let's check both details together once more.", "Read back both fields and retry once confirmed."]
+      when :ucas_current_intake_not_found, :ucas_not_found
+        ["I can't see a current match yet, so let's check the UCAS ID once more and then decide the best next route together.", "Retry once with the corrected UCAS details. If still unmatched, guide to alternative verification."]
+      when :email_blank
+        ["Please tell me the email address you've used with us before, and I'll check it now.", "Capture the email address and retry verification."]
+      when :email_invalid
+        ["Could you spell the email address for me so I can enter it exactly as registered?", "Correct the email format and retry verification."]
+      when :email_not_found
+        ["I can't find a match on that email address, so we can try another email or switch to Student Reference Number verification.", "Offer email retry or SRN route before continuing."]
+      when :srn_and_dob_blank
+        ["Could you provide your Student Reference Number and your date of birth now?", "Capture both SRN and date of birth, then retry."]
+      when :srn_blank
+        ["Could you read out your Student Reference Number for me?", "Capture SRN and rerun verification."]
+      when :srn_dob_blank
+        ["Could you confirm your date of birth so I can complete the SRN check?", "Capture date of birth and rerun SRN verification."]
+      when :srn_invalid
+        ["Let's check that Student Reference Number together and enter it again.", "Correct SRN format and retry verification."]
+      when :srn_dob_invalid
+        ["No problem - let's enter your date of birth again in day, month, year order.", "Re-enter a valid date of birth and retry SRN route."]
+      when :srn_dob_mismatch
+        ["The Student Reference Number and date of birth are not matching, so let's verify both details together once more.", "Read back SRN and date of birth, then retry once corrected."]
+      when :srn_not_found
+        ["I can't find a record using that Student Reference Number yet, so let's check it again and then choose the next best route.", "Retry SRN once, then offer email verification if needed."]
+      when :verification_mode_blank
+        ["Please choose one route and I'll guide you through it straight away.", "Prompt for email route, SRN route, or no-identifier route."]
+      when :verification_mode_conflict
+        ["To keep this accurate, we'll use one verification route at a time - either email, Student Reference Number, or no identifier.", "Clear conflicting fields and select one route before proceeding."]
+      else
+        ["Let's check those details together and try again.", "Read the message to the caller, correct the relevant fields, and retry."]
+      end
+
+    {
+      message: message,
+      dialogue: dialogue,
+      instruction: instruction
+    }
+  end
+
+  def default_lookup_error_message
+    case @lookup_state&.to_sym
+    when :blank
+      "Enter the requested details to continue."
+    when :invalid
+      "Check the details entered and try again."
+    when :not_found
+      "We couldn’t find a record matching those details. Please check and try again."
+    else
+      "Please check the details and continue."
+    end
+  end
+
+  def confirmation_status_script_key
+    return @current_status.to_s unless @additional_status_entries.present?
+
+    statuses = ([@current_status.to_s] + @additional_status_entries.map { |entry| entry[:status_code].to_s }).uniq.sort
+    case statuses
+    when %w[C/F C/I]
+      "C/F+C/I"
+    when %w[C/F U/I]
+      "C/F+U/I"
+    when %w[C/I U/F]
+      "U/F+C/I"
+    when %w[U/F U/I]
+      "U/F+U/I"
+    else
+      @current_status.to_s
+    end
   end
 end

@@ -1,0 +1,70 @@
+<%
+  badge_label = local_assigns[:badge_label]
+  badge_class = local_assigns[:badge_class] || "journey-result__badge--info"
+  sections = local_assigns[:sections] || []
+  note_cards = local_assigns[:note_cards] || []
+  primary_link_options = (local_assigns[:primary_link_options] || {}).dup
+  back_label = local_assigns[:back_label] || "Back"
+%>
+
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--capture">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--capture">
+        <% if badge_label.present? %>
+          <span class="journey-result__badge <%= badge_class %>"><%= badge_label %></span>
+        <% end %>
+
+        <h1 class="journey-card__question"><%= question %></h1>
+        <p class="journey-card__lede journey-card__lede--application"><%= lead %></p>
+
+        <% if sections.present? %>
+          <div class="journey-summary">
+            <% sections.each do |section| %>
+              <div class="journey-summary__section">
+                <div class="journey-summary__row journey-summary__row--detail">
+                  <h2 class="journey-summary__label"><%= section.fetch(:label) %></h2>
+                  <p><%= section.fetch(:content_html) %></p>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <% note_cards.each do |note| %>
+          <div class="journey-note-card <%= note.fetch(:type) %>">
+            <p class="journey-note-card__title"><%= note.fetch(:title) %></p>
+            <p class="journey-note-card__copy"><%= note.fetch(:copy_html) %></p>
+          </div>
+        <% end %>
+
+        <% if local_assigns[:inline_note_html].present? %>
+          <p class="journey-inline-note"><%= local_assigns[:inline_note_html] %></p>
+        <% end %>
+
+        <div class="journey-actions">
+          <%= link_to back_path, class: "secondary-btn journey-back-btn" do %>
+            <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+            <span><%= back_label %></span>
+          <% end %>
+
+          <%= link_to primary_url, **primary_link_options.merge(class: "primary-btn residency-next") do %>
+            <span><%= primary_label %></span>
+            <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+          <% end %>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <%= render "shared/call_script_panel" if vom_mode? %>
+</div>

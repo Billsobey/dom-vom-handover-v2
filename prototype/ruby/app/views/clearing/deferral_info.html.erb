@@ -1,19 +1,21 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">Deferrals</h2>
-  </div>
-  
-  <div class="content">
-    <h1 class="question">Please contact Admissions.</h1>
-    
-    <p class="subtext">
-      Deferrals must be reviewed by our Admissions team.
-    </p>
-    
-    <div class="nav">
-      <%= link_to 'Back', clearing_triage_main_path, class: 'nav-btn' %>
-      <%= link_to 'Call Admissions', 'tel:+441752585858', class: 'primary-btn' %>
-    </div>
-  </div>
-</div>
+<%= render "shared/journey_info_screen",
+  badge_label: "Admissions support",
+  badge_class: "journey-result__badge--progress",
+  question: "Please contact Admissions.",
+  lead: "Deferral requests are reviewed by Admissions and cannot be completed in this digital journey.",
+  sections: [
+    {
+      label: "What to do next",
+      content_html: "Contact Admissions on <strong>+44 (0)1752 585858</strong> to discuss whether a deferred start is available for the selected course.".html_safe
+    }
+  ],
+  note_cards: [
+    {
+      type: "journey-note-card--warning",
+      title: "Manual review required",
+      copy_html: "Admissions will need to assess the request and explain whether a deferred start is available for the selected course.".html_safe
+    }
+  ],
+  back_path: clearing_triage_main_path,
+  primary_label: "Call Admissions",
+  primary_url: "tel:+441752585858" %>

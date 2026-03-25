@@ -5,11 +5,24 @@ require "yaml"
 namespace :clearing do
   namespace :test_suites do
     def requirements_path
-      Rails.root.join("..", "Projects", "Digital Offer Making", "docs", "Clearing_Test_Suites.md").expand_path
+      candidates = [
+        Rails.root.join("..", "..", "docs", "requirements", "Clearing_Test_Suites.md").expand_path,
+        Rails.root.join("..", "docs", "requirements", "Clearing_Test_Suites.md").expand_path,
+        Rails.root.join("..", "Projects", "dom-vom-handover", "docs", "requirements", "Clearing_Test_Suites.md").expand_path,
+        Rails.root.join("..", "Projects", "Digital Offer Making", "docs", "Clearing_Test_Suites.md").expand_path
+      ]
+
+      candidates.find { |path| File.exist?(path) } || candidates.first
     end
 
     def mapping_path
-      Rails.root.join("docs", "clearing_test_suites_mapping.yml")
+      candidates = [
+        Rails.root.join("..", "..", "docs", "requirements", "clearing_test_suites_mapping.yml").expand_path,
+        Rails.root.join("..", "docs", "requirements", "clearing_test_suites_mapping.yml").expand_path,
+        Rails.root.join("docs", "clearing_test_suites_mapping.yml")
+      ]
+
+      candidates.find { |path| File.exist?(path) } || candidates.last
     end
 
     def extract_ids(markdown)
@@ -107,4 +120,3 @@ namespace :clearing do
     end
   end
 end
-

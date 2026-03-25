@@ -1,0 +1,359 @@
+<%
+  display_course_name = @result[:course_name].presence || "this course"
+  course_code = @result[:course_code]
+  cross_sell_options = Array(@result[:cross_sell_options])
+  up_sell_course = @result[:upsell_course]
+  eligible_can_proceed = @outcome_state == :eligible_can_proceed
+  eligible_upsell = @outcome_state == :eligible_upsell
+  eligible_evidence_required = @outcome_state == :eligible_evidence_required
+  requirement_barrier = @outcome_state == :requirement_barrier
+  refer_admissions = @outcome_state == :refer_admissions
+  foundation_route_can_proceed = @outcome_state == :not_eligible_downsell
+  not_eligible_related_foundation = @outcome_state == :not_eligible_related_foundation
+  not_eligible_alternative_foundation = @outcome_state == :not_eligible_alternative_foundation
+  not_eligible_foundation = @outcome_state == :not_eligible_foundation
+  foundation_alternative_options = Array(@foundation_alternative_options)
+  recommended_foundation_option = @recommended_foundation_option
+  upsell_full_course_name = up_sell_course&.dig(:name).presence || display_course_name
+  upsell_foundation_course_name = display_course_name
+  foundation_course_option = cross_sell_options.find { |option| option[:name].to_s.match?(/foundation/i) }
+  foundation_route_name = foundation_course_option&.dig(:name).presence || "#{display_course_name} with Foundation"
+  warning_outcome = [:requirement_barrier, :refer_admissions, :not_eligible_foundation].include?(@outcome_state)
+  outcome_panel_class =
+    if eligible_can_proceed
+      "journey-offer-highlight journey-outcome-panel journey-outcome-panel--eligible-can-proceed"
+    elsif eligible_upsell
+      "journey-offer-highlight journey-outcome-panel journey-outcome-panel--eligible-upsell"
+    elsif eligible_evidence_required
+      "journey-offer-highlight journey-outcome-panel journey-outcome-panel--eligible-evidence-required"
+    elsif requirement_barrier
+      "journey-offer-highlight journey-outcome-panel journey-outcome-panel--requirement-barrier"
+    elsif refer_admissions
+      "journey-offer-highlight journey-outcome-panel journey-note-card--warning journey-outcome-panel--refer-admissions"
+    elsif not_eligible_foundation
+      "journey-offer-highlight journey-outcome-panel journey-note-card--warning journey-outcome-panel--not-eligible-foundation"
+    elsif foundation_route_can_proceed
+      "journey-offer-highlight journey-outcome-panel journey-outcome-panel--not-eligible-downsell"
+    elsif not_eligible_related_foundation
+      "journey-offer-highlight journey-outcome-panel journey-outcome-panel--not-eligible-related-foundation"
+    elsif not_eligible_alternative_foundation
+      "journey-offer-highlight journey-outcome-panel journey-outcome-panel--not-eligible-alternative-foundation"
+    elsif warning_outcome
+      "journey-offer-highlight journey-outcome-panel journey-note-card--warning"
+    else
+      "journey-offer-highlight journey-outcome-panel journey-note-card--info"
+    end
+
+  show_outcome_summary = !(eligible_can_proceed || eligible_upsell || eligible_evidence_required || requirement_barrier || refer_admissions || foundation_route_can_proceed || not_eligible_related_foundation || not_eligible_alternative_foundation || not_eligible_foundation)
+  outcome_highlight_class = "journey-outcome-highlight journey-outcome-highlight--no-icon"
+
+  headline, lede, panel_title, panel_copy =
+    case @outcome_state
+    when :eligible_can_proceed
+      [
+        "Great news! We can give you a digital offer",
+        "Next, we’ll ask for a few contact details so we can prepare your digital offer.",
+        "Eligibility confirmed",
+        nil
+      ]
+    when :eligible_upsell
+      [
+        "Great news! We can give you a digital offer for the full course",
+        "Next, we’ll ask for a few contact details so we can prepare your digital offer.",
+        nil,
+        nil
+      ]
+    when :eligible_evidence_required
+      [
+        "We can give you a digital offer with one more step",
+        "Next, we’ll ask for a few contact details so we can prepare your digital offer.",
+        nil,
+        nil
+      ]
+    when :requirement_barrier
+      [
+        "We can give you a digital offer, with a further check",
+        "Next, we’ll ask for a few contact details so we can prepare your digital offer.",
+        nil,
+        nil
+      ]
+    when :refer_admissions
+      [
+        "Speak to our Admissions team",
+        nil,
+        nil,
+        nil
+      ]
+    when :not_eligible_downsell
+      [
+        "You’re eligible to apply for the foundation route",
+        "Next, we’ll ask for a few contact details so we can prepare your digital offer.",
+        nil,
+        nil
+      ]
+    when :not_eligible_related_foundation
+      [
+        "You’re eligible to apply for a foundation route",
+        "Next, we’ll ask for a few contact details so we can prepare your digital offer.",
+        nil,
+        nil
+      ]
+    when :not_eligible_alternative_foundation
+      [
+        "You’re eligible to apply for an alternative foundation route",
+        "Next, we’ll ask for a few contact details so we can prepare your digital offer.",
+        nil,
+        nil
+      ]
+    when :not_eligible_foundation
+      [
+        "We can’t give you an offer today",
+        nil,
+        nil,
+        nil
+      ]
+    else
+      [
+        "We cannot offer this course right now",
+        "No viable alternatives are currently available for this enquiry path.",
+        "Outcome",
+        "Advise the applicant to review other options and start a new search."
+      ]
+    end
+%>
+
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--result">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--result">
+        <div class="journey-result">
+          <div class="<%= outcome_panel_class %>">
+            <div class="<%= outcome_highlight_class %>">
+              <div class="journey-outcome-highlight__copy">
+                <% unless eligible_can_proceed || eligible_upsell || eligible_evidence_required || requirement_barrier || foundation_route_can_proceed || not_eligible_related_foundation || not_eligible_alternative_foundation || not_eligible_foundation %>
+                  <p class="journey-note-card__title"><%= panel_title %></p>
+                <% end %>
+                <h1 class="journey-card__question journey-card__question--result"><%= headline %></h1>
+                <% if eligible_can_proceed %>
+                  <p class="journey-offer-highlight__line journey-offer-highlight__line--eligible-can-proceed">
+                    We can give you an offer for <strong><%= "#{display_course_name}." %></strong>
+                  </p>
+                <% elsif eligible_upsell %>
+                  <p class="journey-offer-highlight__line">
+                    We can give you an offer for <strong><%= upsell_full_course_name %></strong>. You can either choose the full course or continue with <strong><%= upsell_foundation_course_name %></strong>.
+                  </p>
+                <% elsif eligible_evidence_required %>
+                  <p class="journey-offer-highlight__line">
+                    We can give you an offer for <strong><%= display_course_name %></strong>. Once you have accepted the offer in UCAS hub, our team will contact you about the <strong>next step</strong>, such as a portfolio or interview.
+                  </p>
+                <% elsif requirement_barrier %>
+                  <p class="journey-offer-highlight__line">
+                    We can give you an offer for <strong><%= display_course_name %></strong>. After you have accepted your offer in UCAS Hub, our team will carry out a further check and contact you with the <strong>next steps</strong>.
+                  </p>
+                <% elsif refer_admissions %>
+                  <p class="journey-offer-highlight__line">
+                    Contact our <strong>Admissions team on <a href="<%= ClearingOutcomeMapper::OUTCOME_PHONE_CTA %>" class="journey-inline-link">+44 1752 585858</a></strong> to talk through your options. They can help you understand your current position and the routes that may be available to you.
+                  </p>
+                <% elsif foundation_route_can_proceed %>
+                  <p class="journey-offer-highlight__line">
+                    We can’t give you an offer for <strong><%= display_course_name %></strong>, but we can give you one for <strong><%= foundation_route_name %></strong>.
+                  </p>
+                <% elsif not_eligible_related_foundation %>
+                  <p class="journey-offer-highlight__line">
+                    We can’t give you an offer for <strong><%= display_course_name %></strong>, but we can offer you one for <strong>foundation study</strong> in a related subject area.
+                  </p>
+                <% elsif not_eligible_alternative_foundation %>
+                  <p class="journey-offer-highlight__line">
+                    We can’t give you an offer for <strong><%= display_course_name %></strong> or its foundation route, but we could give you an offer for an alternative <strong>foundation course</strong>.
+                  </p>
+                <% elsif not_eligible_foundation %>
+                  <p class="journey-offer-highlight__line">
+                    We can’t give you an offer for <strong><%= display_course_name %></strong> or a foundation route at this stage. To talk through your options, please <%= link_to "contact us", ClearingOutcomeMapper::OUTCOME_PHONE_CTA, class: "journey-inline-link" %>.
+                  </p>
+                <% else %>
+                  <p class="journey-offer-highlight__line"><%= panel_copy %></p>
+                <% end %>
+              </div>
+            </div>
+          </div>
+
+          <% if lede.present? && !eligible_upsell && !not_eligible_related_foundation && !not_eligible_alternative_foundation %>
+            <p class="journey-card__lede journey-card__lede--application"><%= lede %></p>
+          <% end %>
+
+          <% if eligible_upsell %>
+            <%= form_with url: clearing_outcome_path, method: :post, local: true, class: "journey-form journey-form--upsell", data: { turbo: false } do %>
+              <% if @upsell_error.present? %>
+                <p class="journey-card__error"><%= @upsell_error %></p>
+              <% end %>
+
+              <fieldset class="journey-choice-list journey-choice-list--upsell">
+                <legend class="visually-hidden">Select the route to continue</legend>
+
+                <label class="journey-choice journey-choice--upsell">
+                  <%= radio_button_tag :upsell_route, "full", @upsell_selected_route == "full", class: "journey-choice__input" %>
+                  <span class="journey-choice__control" aria-hidden="true"></span>
+                  <span class="journey-choice__label journey-choice__label--upsell">
+                    I want an offer for <%= upsell_full_course_name %>
+                  </span>
+                </label>
+
+                <label class="journey-choice journey-choice--upsell">
+                  <%= radio_button_tag :upsell_route, "foundation", @upsell_selected_route == "foundation", class: "journey-choice__input" %>
+                  <span class="journey-choice__control" aria-hidden="true"></span>
+                  <span class="journey-choice__label journey-choice__label--upsell">
+                    I want an offer for <%= upsell_foundation_course_name %>
+                  </span>
+                </label>
+              </fieldset>
+
+              <% if lede.present? %>
+                <p class="journey-card__lede journey-card__lede--application"><%= lede %></p>
+              <% end %>
+
+              <div class="journey-actions journey-actions--result">
+                <%= link_to @back_path, class: "secondary-btn journey-back-btn" do %>
+                  <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+                  <span>Back</span>
+                <% end %>
+
+                <button type="submit" class="primary-btn residency-next">
+                  <span><%= @primary_label %></span>
+                  <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            <% end %>
+          <% elsif foundation_route_can_proceed %>
+            <%= form_with url: clearing_outcome_path, method: :post, local: true, data: { turbo: false } do %>
+              <div class="journey-actions journey-actions--result">
+                <%= link_to @back_path, class: "secondary-btn journey-back-btn" do %>
+                  <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+                  <span>Back</span>
+                <% end %>
+
+                <button type="submit" class="primary-btn residency-next">
+                  <span><%= @primary_label %></span>
+                  <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            <% end %>
+          <% elsif refer_admissions %>
+            <div class="journey-actions journey-actions--result">
+              <%= link_to @primary_path, class: "primary-btn residency-next journey-outcome-contact-btn" do %>
+                <%= image_tag "https://www.figma.com/api/mcp/asset/32f8baf4-3d1a-4012-b125-596634f94524", alt: "", class: "handoff-cta-icon", aria: { hidden: true } %>
+                <span><%= @primary_label %></span>
+              <% end %>
+            </div>
+          <% elsif not_eligible_related_foundation || not_eligible_alternative_foundation %>
+            <%= form_with url: clearing_outcome_path, method: :post, local: true, class: "journey-form journey-form--foundation-alternative", data: { turbo: false, foundation_alternative_picker: true } do %>
+              <% if @foundation_alternative_error.present? %>
+                <p class="journey-card__error"><%= @foundation_alternative_error %></p>
+              <% end %>
+
+              <% if recommended_foundation_option.present? %>
+                <% recommended_checked = @foundation_alternative_dropdown_code.blank? || @foundation_alternative_dropdown_code.to_s.casecmp?(recommended_foundation_option[:code].to_s) %>
+                <p class="journey-outcome-section-title">Recommended alternative</p>
+                <fieldset class="journey-choice-list journey-choice-list--foundation-alternative">
+                  <legend class="visually-hidden">Recommended foundation alternative</legend>
+                  <label class="journey-choice journey-choice--foundation-alternative">
+                    <%= radio_button_tag :recommended_foundation_code, recommended_foundation_option[:code], recommended_checked, class: "journey-choice__input", data: { foundation_alternative_recommended: true } %>
+                    <span class="journey-choice__control" aria-hidden="true"></span>
+                    <span class="journey-choice__label journey-choice__label--foundation-alternative"><%= recommended_foundation_option[:name] %></span>
+                  </label>
+                </fieldset>
+              <% end %>
+
+              <div class="journey-field journey-field--foundation-alternative">
+                <label class="journey-field__label journey-field__label--foundation-alternative" for="foundation_course_code">View all foundation courses</label>
+                <div class="journey-select-wrap journey-select-wrap--foundation-alternative">
+                  <%= select_tag :foundation_course_code,
+                                 options_for_select([["Select a course", ""]] + foundation_alternative_options.map { |option| [option[:name], option[:code]] }, @foundation_alternative_dropdown_code),
+                                 class: "journey-select journey-select--foundation-alternative",
+                                 data: { foundation_alternative_select: true } %>
+                  <span class="material-icons journey-select-wrap__icon" aria-hidden="true">expand_more</span>
+                </div>
+              </div>
+
+              <% if lede.present? %>
+                <p class="journey-card__lede journey-card__lede--application"><%= lede %></p>
+              <% end %>
+
+              <div class="journey-actions journey-actions--result">
+                <%= link_to @back_path, class: "secondary-btn journey-back-btn" do %>
+                  <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+                  <span>Back</span>
+                <% end %>
+
+                <button type="submit" class="primary-btn residency-next">
+                  <span><%= @primary_label %></span>
+                  <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            <% end %>
+          <% else %>
+
+          <% if show_outcome_summary %>
+            <div class="journey-summary">
+              <div class="journey-summary__section">
+                <div class="journey-summary__row">
+                  <h2 class="journey-summary__label">Course details</h2>
+                  <span class="journey-summary__value">
+                    <strong><%= course_code.presence || "TBC" %></strong>
+                    <%= display_course_name %>
+                  </span>
+                </div>
+              </div>
+
+              <% if cross_sell_options.present? %>
+                <div class="journey-summary__section">
+                  <div class="journey-summary__row journey-summary__row--detail">
+                    <h2 class="journey-summary__label">Alternative options</h2>
+                    <div class="journey-alternative-list">
+                      <% cross_sell_options.each do |course| %>
+                        <div class="journey-alternative-card">
+                          <p class="journey-alternative-card__title">
+                            <% if course[:code].present? %>
+                              <strong><%= course[:code] %></strong>
+                            <% end %>
+                            <%= course[:name] %>
+                          </p>
+                          <% if course[:tariff_points].present? %>
+                            <p class="journey-alternative-card__meta"><%= course[:tariff_points] %> tariff points</p>
+                          <% end %>
+                        </div>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+
+          <div class="journey-actions journey-actions--result">
+            <%= link_to @back_path, class: "secondary-btn journey-back-btn" do %>
+              <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+              <span>Back</span>
+            <% end %>
+
+            <%= link_to @primary_path, class: "primary-btn residency-next" do %>
+              <span><%= @primary_label %></span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          </div>
+          <% end %>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <%= render "shared/call_script_panel" if vom_mode? %>
+</div>

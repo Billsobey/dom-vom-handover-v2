@@ -1,30 +1,56 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">Start a course in 2026</h2>
-  </div>
-  
-  <div class="content">
-    <h1 class="question">Which level of study are you interested in?</h1>
-    
-    <%= form_with url: clearing_level_select_path, method: :post, local: true do |f| %>
-      <div class="tile-container">
-        <%= button_tag 'Undergraduate', 
-            type: 'submit', 
-            name: 'level', 
-            value: 'UG',
-            class: 'tile' %>
-        
-        <%= button_tag 'Postgraduate', 
-            type: 'submit', 
-            name: 'level', 
-            value: 'PG',
-            class: 'tile' %>
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--application">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
       </div>
-    <% end %>
-    
-    <div class="nav">
-      <%= link_to 'Back', clearing_triage_main_path, class: 'nav-btn' %>
-    </div>
+
+      <div class="journey-card__body journey-card__body--application">
+        <% back_path = session.dig(:form_data, :has_ucas_number) == false ? status_check_index_path(has_ucas_number: "no") : clearing_triage_main_path %>
+
+        <h1 class="journey-card__question">Which level of study are you interested in?</h1>
+
+        <%= form_with url: clearing_level_select_path, method: :post, local: true, class: "journey-form" do %>
+          <% if @level_error.present? %>
+            <p class="journey-card__error"><%= @level_error %></p>
+          <% end %>
+
+          <fieldset class="journey-choice-list journey-choice-list--level-select">
+            <legend class="visually-hidden">Study level</legend>
+
+            <label class="journey-choice journey-choice--level-select">
+              <%= radio_button_tag :level, "UG", @selected_level == "UG", class: "journey-choice__input" %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label journey-choice__label--level-select">Undergraduate</span>
+            </label>
+
+            <label class="journey-choice journey-choice--level-select">
+              <%= radio_button_tag :level, "PG", @selected_level == "PG", class: "journey-choice__input" %>
+              <span class="journey-choice__control" aria-hidden="true"></span>
+              <span class="journey-choice__label journey-choice__label--level-select">Postgraduate</span>
+            </label>
+          </fieldset>
+
+          <div class="journey-actions journey-actions--level-select">
+            <%= link_to back_path, class: "secondary-btn journey-back-btn" do %>
+              <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+              <span>Back</span>
+            <% end %>
+
+            <%= button_tag type: "submit", class: "primary-btn residency-next" do %>
+              <span>Next</span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </section>
   </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
 </div>

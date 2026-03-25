@@ -1,26 +1,516 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero" style="background-color: #0066CC;">
-    <h2 class="hero-title"><%= @title %></h2>
+<div class="journey-stage journey-stage--status-check">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--status">
+        <% uf_single_result = @current_status == "U/F" && @additional_status_entries.blank? %>
+        <% cf_single_result = @current_status == "C/F" && @additional_status_entries.blank? %>
+        <% ui_single_result = @current_status == "U/I" && @additional_status_entries.blank? %>
+        <% ci_single_result = @current_status == "C/I" && @additional_status_entries.blank? %>
+        <% pending_f_single_result = @current_status == "_/F" && @additional_status_entries.blank? %>
+        <% pending_i_single_result = @current_status == "_/I" && @additional_status_entries.blank? %>
+        <% action_u_single_result = @current_status == "U/_" && @additional_status_entries.blank? %>
+        <% action_c_single_result = @current_status == "C/_" && @additional_status_entries.blank? %>
+        <% rejected_single_result = @current_status == "R" && @additional_status_entries.blank? %>
+        <% dom_vom_single_result = @current_status == "DOM_VOM_OFFERED" && @additional_status_entries.blank? %>
+        <% declined_single_result = ["D", "U/D", "C/D"].include?(@current_status) && @additional_status_entries.blank? %>
+        <% withdrawn_single_result = @current_status == "W" && @additional_status_entries.blank? %>
+        <% rejected_alert_single_result = @current_status == "R_ALERT" && @additional_status_entries.blank? %>
+        <% status_entries = [@primary_status_entry, *@additional_status_entries].compact %>
+        <% multi_status_codes = status_entries.map { |entry| entry[:status_code].to_s }.reject(&:blank?).uniq.sort %>
+        <% supported_multi_pair = [["C/F", "U/I"], ["C/F", "C/I"], ["C/I", "U/F"], ["U/F", "U/I"]].include?(multi_status_codes) %>
+        <% multi_pair_result = @additional_status_entries.present? && supported_multi_pair %>
+        <% status_heading_map = {
+          "C/F" => "You are holding a Conditional offer",
+          "U/I" => "You are holding an Unconditional insurance offer",
+          "C/I" => "You are holding a Conditional insurance offer",
+          "U/F" => "You are holding an Unconditional offer"
+        } %>
+        <% multi_intro_copy_map = {
+          ["C/F", "U/I"] => "Check Applicant portal to look at the outstanding conditions. Your offer remains secure until they are met.",
+          ["C/F", "C/I"] => "Check Applicant portal and UCAS Hub to review outstanding conditions for both offers. Your offers remain secure until those conditions are met.",
+          ["C/I", "U/F"] => "Your unconditional offer is already confirmed. Check UCAS Hub for updates on your conditional insurance offer.",
+          ["U/F", "U/I"] => "You currently hold both an unconditional firm and unconditional insurance offer. Review UCAS Hub before deciding your next step."
+        } %>
+        <% ordered_multi_entries = if multi_pair_result
+          preferred_order = multi_status_codes
+          preferred_order.filter_map { |code| status_entries.find { |entry| entry[:status_code].to_s == code } }
+        else
+          []
+        end %>
+        <% primary_action = if multi_pair_result
+          { label: "Check UCAS hub", url: "https://www.ucas.com/dashboard", new_tab: true, aria_label: "Open UCAS Hub to review your current offers" }
+        else
+          @primary_action
+        end %>
+        <% if uf_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">Your place is confirmed</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong><%= @status_label %></strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                We&apos;ll send you a <strong>confirmation email</strong>, and an official letter will follow by post shortly.
+              </p>
+              <p class="journey-summary__uf-paragraph">
+                You can visit our <strong>induction pages</strong> for useful information to help you get ready to start at Plymouth.
+              </p>
+              <p class="journey-summary__uf-paragraph">We look forward to welcoming you in September.</p>
+            </div>
+          </div>
+        <% elsif cf_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">You have a conditional offer</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong><%= @status_label %></strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                Check <strong>Applicant portal</strong> to look at the <strong>outstanding conditions</strong>. Your offer remains secure until they are met.
+              </p>
+            </div>
+          </div>
+        <% elsif ui_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">Your insurance place is confirmed</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong><%= @status_label %></strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                If your firm choice does not confirm your place, your place with University of Plymouth will be confirmed automatically.
+              </p>
+              <p class="journey-summary__uf-paragraph">
+                If you would prefer to come to Plymouth now, please check that your course still has vacancies first. If it does, you will need to self-release from your firm choice in UCAS Hub.
+              </p>
+            </div>
+          </div>
+        <% elsif ci_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">You have a conditional insurance offer</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong><%= @status_label %></strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                Please contact your firm choice first if you would like an update on your application.
+              </p>
+              <p class="journey-summary__uf-paragraph">
+                If your application there is unsuccessful, your offer with University of Plymouth will move to conditional firm.
+              </p>
+              <p class="journey-summary__uf-paragraph">
+                You will then need to meet any outstanding conditions of your offer with us before your place can be confirmed.
+              </p>
+            </div>
+          </div>
+        <% elsif pending_f_single_result || pending_i_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">Your application has been received</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong><%= @status_label %></strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                We have received your application and have made a decision. It is being updated in UCAS. Check <strong>UCAS hub</strong> regularly for updates.
+              </p>
+            </div>
+          </div>
+        <% elsif action_u_single_result || action_c_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">Your application requires an action</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong><%= @status_label %></strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                Check <strong>UCAS hub</strong> to view the details and respond.
+              </p>
+            </div>
+          </div>
+        <% elsif rejected_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation journey-summary__row--status-warning">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">Your application was unsuccessful</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong>Rejected</strong>
+                </p>
+              </div>
+              <p class="journey-summary__uf-paragraph">
+                We are unable to offer you a place on <strong><%= @course_name.presence || "this course" %></strong>.
+              </p>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                You may still be able to apply for a different course through Clearing. Use our <strong>digital offer service</strong> to explore available courses and check whether you are eligible to apply.
+              </p>
+            </div>
+          </div>
+        <% elsif declined_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation journey-summary__row--status-warning">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">You have declined your offer</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong>Declined</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                You may still be able to apply for a different course through Clearing. Use our <strong>digital offer service</strong> to explore available courses and check whether you are eligible to apply.
+              </p>
+            </div>
+          </div>
+        <% elsif withdrawn_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation journey-summary__row--status-warning">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">You have withdrawn your application</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong>Withdrawn</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                You may still be able to apply for a different course through Clearing. Use our <strong>digital offer service</strong> to explore available courses and check whether you are eligible to apply.
+              </p>
+            </div>
+          </div>
+        <% elsif rejected_alert_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation journey-summary__row--status-warning">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">Your application was unsuccessful</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong>Rejected with an Alert</strong>
+                </p>
+                <% if @detail_body.present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>Reason for rejection:</span>
+                    <strong><%= @detail_body %></strong>
+                  </p>
+                <% end %>
+              </div>
+              <p class="journey-summary__uf-paragraph">
+                We are unable to offer you a place on <strong><%= @course_name.presence || "this course" %></strong>.
+              </p>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next">
+              <p class="journey-summary__uf-paragraph">
+                You may still be able to apply for a different course through Clearing. Use our <strong>digital offer service</strong> to explore available courses and check whether you are eligible to apply.
+              </p>
+            </div>
+          </div>
+        <% elsif multi_pair_result %>
+          <div class="journey-summary journey-summary--status-offer journey-summary--status-offer-multi">
+            <% ordered_multi_entries.each do |entry| %>
+              <div class="journey-summary__row journey-summary__row--uf-confirmation journey-summary__row--multi-offer">
+                <h1 class="journey-summary__headline journey-summary__headline--uf"><%= status_heading_map.fetch(entry[:status_code].to_s, "You have an offer update") %></h1>
+                <div class="journey-summary__uf-details">
+                  <p class="journey-summary__uf-line">
+                    <span>Course:</span>
+                    <strong><%= entry[:course_name].presence || "Course not listed" %></strong>
+                  </p>
+                  <% if entry[:course_code].present? %>
+                    <p class="journey-summary__uf-line">
+                      <span>UCAS code:</span>
+                      <strong><%= entry[:course_code] %></strong>
+                    </p>
+                  <% end %>
+                  <p class="journey-summary__uf-line">
+                    <span>Current application status:</span>
+                    <strong><%= entry[:status_label] %></strong>
+                  </p>
+                </div>
+              </div>
+            <% end %>
+
+            <div class="journey-summary__section journey-summary__section--uf-next journey-summary__section--multi-offer-next">
+              <p class="journey-summary__uf-paragraph"><%= multi_intro_copy_map.fetch(multi_status_codes, "Review UCAS Hub to compare both offer statuses and decide your next step.") %></p>
+            </div>
+          </div>
+        <% elsif dom_vom_single_result %>
+          <div class="journey-summary journey-summary--status-offer">
+            <div class="journey-summary__row journey-summary__row--uf-confirmation journey-summary__row--dom-vom">
+              <h1 class="journey-summary__headline journey-summary__headline--uf">You&apos;re holding an informal offer</h1>
+              <div class="journey-summary__uf-details">
+                <p class="journey-summary__uf-line">
+                  <span>Course:</span>
+                  <strong><%= @course_name.presence || "Course not listed" %></strong>
+                </p>
+                <% if @primary_status_entry&.dig(:course_code).present? %>
+                  <p class="journey-summary__uf-line">
+                    <span>UCAS code:</span>
+                    <strong><%= @primary_status_entry[:course_code] %></strong>
+                  </p>
+                <% end %>
+                <p class="journey-summary__uf-line">
+                  <span>Current application status:</span>
+                  <strong>Holding an invite to apply</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="journey-summary__section journey-summary__section--uf-next journey-summary__section--dom-vom-next">
+              <p class="journey-summary__uf-paragraph">
+                You are already holding an informal offer for a course. Please review this in
+                <%= link_to "UCAS Hub", "https://www.ucas.com/dashboard", target: "_blank", rel: "noopener noreferrer", class: "journey-inline-link" %>
+                before starting a new enquiry.
+              </p>
+            </div>
+          </div>
+        <% else %>
+          <div class="journey-summary">
+            <h1 class="journey-summary__headline">We’ve successfully matched your UCAS record</h1>
+
+            <div class="journey-summary__row">
+              <span class="journey-summary__value">UCAS Personal ID: <%= @masked_ucas_id %></span>
+            </div>
+            <% if @student_reference_number.present? %>
+              <div class="journey-summary__row">
+                <span class="journey-summary__value">Student Reference Number: <%= @student_reference_number %></span>
+              </div>
+            <% end %>
+
+            <div class="journey-summary__section">
+              <div class="journey-summary__row">
+                <h2 class="journey-summary__label"><%= @status_summary_heading || "Your current application status is:" %></h2>
+                <span class="journey-summary__value"><%= @status_label %></span>
+              </div>
+            </div>
+
+            <% if @primary_status_entry.present? %>
+              <div class="journey-summary__section">
+                <div class="journey-summary__row journey-summary__row--status-context">
+                  <h2 class="journey-summary__label"><%= @primary_context_heading || "Primary application" %></h2>
+                  <p class="journey-summary__status-context">
+                    <strong><%= @primary_status_entry[:course_name].presence || "Course not listed" %></strong>
+                    <% if @primary_status_entry[:course_code].present? %>
+                      <span>UCAS code: <%= @primary_status_entry[:course_code] %></span>
+                    <% end %>
+                    <span><%= @primary_status_entry[:application_context] %></span>
+                  </p>
+                </div>
+              </div>
+            <% end %>
+
+            <% if @additional_status_entries.present? %>
+              <div class="journey-summary__section">
+                <div class="journey-summary__row journey-summary__row--status-context">
+                  <h2 class="journey-summary__label"><%= @additional_context_heading || "Other current-intake applications" %></h2>
+                  <ul class="journey-summary__status-list">
+                    <% @additional_status_entries.each do |entry| %>
+                      <li class="journey-summary__status-item">
+                        <p class="journey-summary__status-heading"><%= entry[:status_label] %></p>
+                        <p class="journey-summary__status-context">
+                          <strong><%= entry[:course_name].presence || "Course not listed" %></strong>
+                          <% if entry[:course_code].present? %>
+                            <span>UCAS code: <%= entry[:course_code] %></span>
+                          <% end %>
+                          <span><%= entry[:application_context] %></span>
+                        </p>
+                      </li>
+                    <% end %>
+                  </ul>
+                </div>
+              </div>
+            <% end %>
+
+            <% if @detail_title.present? && @detail_body.present? %>
+              <div class="journey-summary__section">
+                <div class="journey-summary__row journey-summary__row--detail">
+                  <h2 class="journey-summary__label"><%= @detail_title %></h2>
+                  <p><%= @detail_body %></p>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="journey-actions">
+          <%= link_to status_check_index_path, class: "secondary-btn journey-back-btn" do %>
+            <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+            <span>Back</span>
+          <% end %>
+
+          <% if primary_action[:url].present? %>
+            <%= link_to primary_action[:url],
+                target: (primary_action[:new_tab] ? "_blank" : nil),
+                rel: (primary_action[:new_tab] ? "noopener noreferrer" : nil),
+                class: "primary-btn residency-next",
+                aria: { label: primary_action[:aria_label] } do %>
+              <span><%= primary_action[:label] %></span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          <% else %>
+            <span class="primary-btn residency-next"
+                  role="button"
+                  aria-label="<%= primary_action[:aria_label] %>"
+                  aria-disabled="true"
+                  tabindex="-1">
+              <span><%= primary_action[:label] %></span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            </span>
+          <% end %>
+        </div>
+      </div>
+    </section>
   </div>
-  
-  <div class="content">
-    <h1 class="question"><%= @message %></h1>
-    
-    <div class="status-box">
-      <p><strong>Status:</strong> <%= @current_status.presence || 'Unknown' %></p>
-      <p><strong>Course:</strong> <%= @course_name.presence || 'Unknown' %></p>
-      <p><strong>Course code:</strong> <%= @prior_interest.presence || 'Unknown' %></p>
-      <% if @current_status == 'R_ALERT' && @alert_reason.present? %>
-        <p><strong>Alert:</strong> <%= @alert_reason %></p>
-      <% end %>
-    </div>
-    
-    <p class="subtext"><%= @subtext %></p>
-    
-    <div class="nav">
-      <%= link_to 'Back', clearing_triage_main_path, class: 'nav-btn' %>
-      <%= link_to @action_label, 'https://www.ucas.com/dashboard', target: '_blank', rel: 'noopener noreferrer', class: 'primary-btn' %>
-    </div>
-  </div>
+
+  <%= render 'shared/call_script_panel' if vom_mode? %>
 </div>

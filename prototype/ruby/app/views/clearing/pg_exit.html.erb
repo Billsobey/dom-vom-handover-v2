@@ -1,21 +1,21 @@
-<div class="card">
-  <%= render 'shared/vom_script' if vom_mode? %>
-  <div class="hero">
-    <h2 class="hero-title">Postgraduate Enquiries</h2>
-  </div>
-  
-  <div class="content">
-    <h1 class="question">Please contact Admissions directly.</h1>
-    
-    <p class="subtext">
-      Digital Clearing is currently for Undergraduate courses only.
-      <br><br>
-      For Postgraduate applications (MSc, MA, PGCE), please call our admissions team.
-    </p>
-    
-    <div class="nav">
-      <%= link_to 'Back', clearing_level_select_path, class: 'nav-btn' %>
-      <%= link_to 'Call Admissions', 'tel:+441752585858', class: 'primary-btn' %>
-    </div>
-  </div>
-</div>
+<%= render "shared/journey_info_screen",
+  badge_label: "Postgraduate route",
+  badge_class: "journey-result__badge--info",
+  question: "Please contact Admissions directly.",
+  lead: "This digital journey currently supports undergraduate courses only. Postgraduate enquiries continue through Admissions.",
+  sections: [
+    {
+      label: "What to do next",
+      content_html: "For postgraduate applications such as <strong>MSc</strong>, <strong>MA</strong>, or <strong>PGCE</strong>, contact Admissions on <strong>+44 (0)1752 585858</strong>.".html_safe
+    }
+  ],
+  note_cards: [
+    {
+      type: "journey-note-card--info",
+      title: "Service scope",
+      copy_html: "This digital flow is restricted to undergraduate Clearing, so postgraduate enquiries continue through the Admissions team.".html_safe
+    }
+  ],
+  back_path: clearing_level_select_path,
+  primary_label: "Call Admissions",
+  primary_url: "tel:+441752585858" %>

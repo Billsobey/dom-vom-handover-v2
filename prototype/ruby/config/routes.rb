@@ -22,8 +22,14 @@ Rails.application.routes.draw do
   post 'clearing/level_select', to: 'clearing#level_select'
   get 'clearing/course_select', to: 'clearing#course_select', as: :clearing_course_select
   post 'clearing/course_select', to: 'clearing#course_select'
+  get 'clearing/no_vacancies', to: 'clearing#no_vacancies', as: :clearing_no_vacancies
+  post 'clearing/no_vacancies', to: 'clearing#no_vacancies'
   get 'clearing/grade_input', to: 'clearing#grade_input', as: :clearing_grade_input
   post 'clearing/grade_input', to: 'clearing#grade_input'
+  get 'clearing/entry_requirements', to: 'clearing#entry_requirements', as: :clearing_entry_requirements
+  post 'clearing/entry_requirements', to: 'clearing#entry_requirements'
+  get 'clearing/outcome', to: 'clearing#outcome', as: :clearing_outcome
+  post 'clearing/outcome', to: 'clearing#outcome'
   get 'clearing/result', to: 'clearing#result', as: :clearing_result
   post 'clearing/result', to: 'clearing#result'
   get 'clearing/ucas_lookup', to: 'clearing#ucas_lookup', as: :clearing_ucas_lookup
@@ -48,9 +54,17 @@ Rails.application.routes.draw do
   post 'clearing/pharmacy_exit', to: 'clearing#pharmacy_exit'
   get 'clearing/medicine_exit', to: 'clearing#medicine_exit', as: :clearing_medicine_exit
   post 'clearing/medicine_exit', to: 'clearing#medicine_exit'
+  get 'clearing/top_up_info', to: 'clearing#top_up_info', as: :clearing_top_up_info
+  post 'clearing/top_up_info', to: 'clearing#top_up_info'
   
   # Status check
   post 'status_check', to: 'status_check#lookup', as: :status_check_lookup
+  get 'status_check/verification', to: 'status_check#verification', as: :status_check_verification
+  post 'status_check/verification', to: 'status_check#verification'
+  get 'status_check/email_verification', to: 'status_check#email_verification', as: :status_check_email_verification
+  post 'status_check/email_verification', to: 'status_check#email_verification'
+  get 'status_check/result', to: 'status_check#result', as: :status_check_result
+  get 'status_check/admissions_support', to: 'status_check#admissions_support', as: :status_check_admissions_support
   resources :status_check, only: [:index, :show]
   
   # Courses

@@ -1,0 +1,53 @@
+<div class="journey-stage">
+  <div class="journey-stage__main">
+    <section class="journey-card journey-card--status journey-card--application">
+      <div class="journey-card__hero">
+        <div class="journey-card__hero-copy">
+          <p class="journey-card__hero-kicker">Clearing 2026</p>
+          <h2 class="journey-card__hero-title">Secure your place</h2>
+        </div>
+
+        <%= render "shared/journey_progress" %>
+      </div>
+
+      <div class="journey-card__body journey-card__body--application">
+        <h1 class="journey-card__question">That course currently has no vacancies</h1>
+        <p class="journey-card__lede journey-card__lede--application">
+          <strong><%= @unavailable_course.name %></strong> is now full, but you can continue with one of these available alternatives.
+        </p>
+
+        <%= form_with url: clearing_no_vacancies_path, method: :post, local: true, class: "journey-form" do %>
+          <% if @no_vacancies_error.present? || flash[:alert].present? %>
+            <p class="journey-card__error"><%= @no_vacancies_error.presence || flash[:alert] %></p>
+          <% end %>
+
+          <fieldset class="journey-choice-list">
+            <legend class="visually-hidden">Available alternative courses</legend>
+
+            <% @cross_sell_courses.each do |course| %>
+              <label class="journey-choice">
+                <%= radio_button_tag :course_code, course.code, @selected_cross_sell_code == course.code, class: "journey-choice__input" %>
+                <span class="journey-choice__control" aria-hidden="true"></span>
+                <span class="journey-choice__label"><%= "#{course.code} - #{course.name}" %></span>
+              </label>
+            <% end %>
+          </fieldset>
+
+          <div class="journey-actions journey-actions--triage">
+            <%= link_to clearing_course_select_path, class: "secondary-btn journey-back-btn" do %>
+              <span class="material-icons journey-back-btn__icon" aria-hidden="true">chevron_left</span>
+              <span>Back to full course search</span>
+            <% end %>
+
+            <%= button_tag type: "submit", class: "primary-btn residency-next" do %>
+              <span>Next</span>
+              <span class="material-icons residency-next__icon" aria-hidden="true">chevron_right</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </div>
+
+  <%= render "shared/call_script_panel" if vom_mode? %>
+</div>

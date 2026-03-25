@@ -1,3 +1,13 @@
 .DS_Store
 *.log
 node_modules/
+release/*.zip
+prototype/ruby/log/
+prototype/ruby/tmp/
+prototype/ruby/storage/
+prototype/ruby/vendor/bundle/
+prototype/ruby/server.log
+prototype/ruby/db/development.sqlite3
+prototype/ruby/config/master.key
+prototype/ruby/config/credentials.yml.enc
+prototype/ruby/config/credentials.yml.enc.backup

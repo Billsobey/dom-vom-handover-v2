@@ -1,0 +1,21 @@
+<% progress = journey_progress_state %>
+
+<div class="journey-card__progress"
+     role="progressbar"
+     aria-label="<%= progress[:label] %>"
+     aria-valuemin="0"
+     aria-valuemax="100"
+     aria-valuenow="<%= progress[:percent] %>">
+  <span class="journey-card__progress-track" aria-hidden="true">
+    <span class="journey-card__progress-fill" style="width: <%= progress[:percent] %>%"></span>
+  </span>
+</div>
+
+<% if dom_screen_id.present? %>
+  <span class="screen-id-pill screen-id-pill--dom"
+        role="button"
+        tabindex="0"
+        title="Click to copy"
+        aria-label="Copy screen identifier <%= dom_screen_id %>"
+        data-screen-id-copy="<%= dom_screen_id %>"><%= dom_screen_id %></span>
+<% end %>

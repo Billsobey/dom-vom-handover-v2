@@ -1,6 +1,5 @@
-#!/usr/bin/env ruby
-require_relative "../config/boot"
-require "bundler/audit/cli"
+#!/usr/bin/env bash
+set -euo pipefail
 
-ARGV.concat %w[ --config config/bundler-audit.yml ] if ARGV.empty? || ARGV.include?("check")
-Bundler::Audit::CLI.start
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "${SCRIPT_DIR}/toolchain" ruby "${SCRIPT_DIR}/bundler-audit.rb" "$@"

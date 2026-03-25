@@ -56,35 +56,43 @@ flowchart TD
     
     subgraph S7 [Screen: Tariff Input]
         GradeInput[("Enter your tariff points")]:::screen
-        GradeInput -- "Check Eligibility" --> Outcome
+        GradeInput -- "Tariff met + requirements present" --> EntryReq
+        GradeInput -- "Tariff met + no requirements" --> Outcome
+        GradeInput -- "Tariff not met / closed / refer" --> Outcome
     end
     
+    subgraph S8 [Screen: Entry Requirements]
+        EntryReq[("Confirm GCSE and\nother entry requirements")]:::screen
+        EntryReq -- "Yes" --> Outcome
+        EntryReq -- "No" --> Outcome
+    end
+
     %% OUTCOMES
-    subgraph S8 [Screen: Result]
+    subgraph S9 [Screen: Result]
         Outcome{Result Card}:::result
         Outcome -- "Offer / Interview / Portfolio" --> UCASLookup
         Outcome -- "Reject / Course Closed" --> CourseSel
         Outcome -- "Refer Admissions" --> ReferExit[Contact Admissions]:::exit
-        Outcome -- "Near Miss" --> BorderlineExit[Callback / Tutor Review]:::exit
+        Outcome -- "Near miss / review" --> BorderlineExit[Contact Admissions]:::exit
         Outcome -- "Upsell" --> UpsellExit[Upsell Opportunity]:::exit
     end
     
     %% DETAILS CAPTURE
-    subgraph S9 [Screen: UCAS Lookup]
+    subgraph S10 [Screen: UCAS Lookup]
         UCASLookup[("Do you have your\n10-digit UCAS Personal ID?")]:::screen
         UCASLookup -- "Search (found)" --> DetailsConfirm
         UCASLookup -- "Search (not found)" --> DetailsEnter
         UCASLookup -- "Skip lookup" --> DetailsEnter
     end
     
-    subgraph S10 [Screen: Capture Details]
+    subgraph S11 [Screen: Capture Details]
         DetailsConfirm[("Confirm your details")]:::screen
         DetailsEnter[("Enter your details")]:::screen
         DetailsConfirm --> Complete
         DetailsEnter --> Complete
     end
     
-    subgraph S11 [Screen: Confirmation]
+    subgraph S12 [Screen: Confirmation]
         Complete[("Confirmation sent\nEnquiry reference shown")]:::result
     end
 ```
